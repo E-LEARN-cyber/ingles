@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gramática inglesa en contexto</title>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Gramática">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10131f);--ink:light-dark(#161b33,#eceffa);--soft:light-dark(#eceffa,#1d2236);--mut:light-dark(#565d7a,#a7aecb);--line:light-dark(#c9cfe6,#363d5a);--blue:light-dark(#1f3da8,#1a3085);--link:light-dark(#1f3da8,#9db2ff);--red:light-dark(#c9182b,#ff8b94);--pen:Caveat,"Segoe Print","Bradley Hand",cursive}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.1;text-wrap:balance}h2{font-size:27px}h3{font-size:20px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;background:none;border-radius:6px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.in{max-width:1080px;margin:auto;padding-inline:max(4vw,16px)}[hidden]{display:none!important}
+.go{background:var(--blue);color:#fff;font-weight:700;padding:12px 22px}.alt{border:2px solid var(--line);font-weight:700;padding:8px 18px}
+.mut{color:var(--mut);font-size:15px}del{color:var(--red);text-decoration-thickness:3px}.pen{font:700 1.4em/1 var(--pen);color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>nav a{margin-left:auto;color:#fff;font-weight:700;padding:10px 4px;min-height:44px}@media(max-width:400px){nav button{padding-inline:9px!important;font-size:16px}nav a{font-size:16px}}</style></head><body>
+<style>
+header{background:var(--blue);color:#fff}nav{display:flex;gap:4px;padding-block:10px}nav button{padding:8px 13px;font-weight:700}nav [aria-current=page]{background:#fff;color:#1f3da8}
+#hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding-block:16px 36px}
+#hero h1{font-size:clamp(33px,5vw,50px)}#hero p{max-width:36ch}#hero .go{background:#fff;color:#1f3da8}
+#hero .txt>p{margin:12px 0 20px}
+#paper{background:repeating-linear-gradient(#fff 0 39px,#b9c6f2 39px 40px);color:#161b33;border-radius:4px 14px 14px 4px;padding:0 18px 0 58px;position:relative;box-shadow:8px 8px 0 #14297a;min-height:280px;--red:#c9182b}
+#paper::before{content:"";position:absolute;inset:0 auto 0 44px;width:2px;background:#ee8f99}#paper p{line-height:40px;font-size:18px}#paper .pen{line-height:30px}
+@media(max-width:680px){#hero{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:8px 28px}#hero .go{width:100%}#paper{min-height:240px}}
+</style>
+<header><div class="in"><nav aria-label="Secciones"><button data-v="home" id="n-home" aria-current="page">Practicar</button><button data-v="texts" id="n-texts">Textos</button><button data-v="rules" id="n-rules">Reglas</button><a href="./index.html">Menú</a></nav>
+<div id="hero"><div class="txt"><h1>Gramática inglesa en contexto</h1><p id="msg"></p><button class="go" id="start"></button></div><div id="paper"></div></div></div></header>
+<style>
+main{padding-block:30px 60px}#modes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 34px}#modes button{border:2px solid var(--line);padding:6px 16px;font-weight:700}#modes [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));column-gap:34px;margin:10px 0 30px}
+.list button{text-align:left;border-top:1px solid var(--line);border-radius:0;padding:13px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-content:start}.list b{font-size:18px}.list button:hover b{text-decoration:underline}
+.h{grid-column:1/-1;display:flex;gap:4px;height:12px}.h i{width:22px;border-radius:2px;background:var(--soft);border:1px solid var(--line)}.h .y{background:var(--link);border-color:var(--link)}.h .n{background:var(--red);border-color:var(--red);transform:skewX(-20deg)}
+#stats{display:flex;flex-wrap:wrap;gap:12px 40px;border-top:4px solid var(--ink);padding-top:20px;margin:6px 0 14px}#stats b{display:block;font-size:44px;line-height:1.05;font-variant-numeric:tabular-nums}
+</style>
+<main class="in"><section id="home"><h2>Cómo quieres responder</h2><div id="modes"></div><div id="groups"></div><div id="stats"></div>
+<p class="mut" style="max-width:68ch">Los cuadros son tus últimas 8 respuestas de cada regla: azul, acierto; rojo inclinado, fallo. Un ejercicio fallado vuelve hasta que lo aciertas dos veces seguidas.</p><p id="sync" class="mut" style="margin-top:8px"></p><div id="rz" style="margin-top:14px"></div></section>
+<section id="texts" hidden><h2>Textos con huecos</h2><p class="mut" style="margin-top:6px">Historias cortas donde varias reglas aparecen mezcladas.</p><div class="list" id="tl"></div></section>
+<section id="rules" hidden></section>
+<style>
+#play{max-width:680px;margin:auto}.top{display:flex;align-items:center;gap:14px;margin-bottom:16px}.bar{flex:1;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--link)}
+#card{border-block:3px solid var(--ink);padding:24px 2px;font-size:clamp(20px,5vw,25px);line-height:1.6}#card.tx{font-size:18px;line-height:1.8}#card .gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--red);line-height:1.1}#card .f{color:var(--link);font-weight:700}
+#acts{display:grid;gap:10px;margin-top:16px}#acts .o{border:2px solid var(--line);padding:11px 16px;text-align:left;font-weight:700;font-size:18px}#acts .ok{background:#1f3da8;border-color:#1f3da8;color:#fff}#acts .no{background:#b01425;border-color:#b01425;color:#fff}#acts .go,#acts .alt{min-height:52px}
+#fb{margin-top:14px}#fb b{display:block;font-size:19px}input{width:100%;min-height:54px;border:2px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 14px;font-size:20px}
+details{border:2px solid var(--line);border-radius:6px;margin-top:12px;padding:0 14px}summary{padding:10px 0;font-weight:700;cursor:pointer}details>div{padding-bottom:14px}
+.th{display:grid;gap:12px;max-width:66ch}.th svg{width:100%;max-width:460px;display:block}.th dt{font-weight:700}.th dd{margin:0 0 10px}.th dl{margin:0}
+</style>
+<section id="play" hidden><div class="top"><button class="alt" id="quit">Salir</button><div class="bar"><i id="pb"></i></div><span id="pn" class="mut"></span></div><p id="rn" class="mut" style="margin-bottom:8px"></p><div id="card" lang="en"></div><div id="fb" role="status"></div><div id="acts"></div></section></main>
+<script>
+// Ejercicio: frase con {respuesta}|errores separados por /|verbo o pista para el modo escribir|explicación
+// El progreso usa la posición de cada ejercicio: añade los nuevos al final de su lista.
+// tl = línea de tiempo: d punto, s tramo, a tramo que llega a ahora (posiciones 0-100, ahora = 60)
+const GROUPS = {t:"Tiempos verbales",p:"Preposiciones",c:"Condicionales"};
+const RULES = [
+{id:"ps",g:"t",lv:"A1",n:"Present simple",f:"I work / she works. Do you work? She doesn't work.",u:"Rutinas, hechos y estados que son verdad en general.",x:"No olvides la -s de he, she, it. Con do/does, el verbo va sin -s.",tl:"d10 d25 d40 d55 d70 d85",ex:`My sister {works} in a hospital.|work/working|work|Con she, he o it el verbo lleva -s.
+{Do you like} spicy food?|You like/Are you like|you / like|La pregunta en presente se hace con do + sujeto + verbo.
+He {doesn't eat} meat.|don't eat/doesn't eats|not / eat|Con he se usa doesn't, y el verbo queda sin -s.
+Water {boils} at 100 degrees.|is boiling/boil|boil|Es un hecho general, así que va en present simple.
+I usually {get up} at seven.|am getting up/gets up|get up|Usually indica rutina: present simple.
+What time {does the shop open}?|the shop opens/is the shop open|the shop / open|En preguntas: does + sujeto + verbo en forma base.
+I {don't understand} this word.|am not understanding/not understand|not / understand|Understand es un verbo de estado: no suele ir en continuo.
+She {goes} to the gym twice a week.|go/is going|go|Twice a week es una frecuencia. Go añade -es: goes.`},
+{id:"pc",g:"t",lv:"A2",n:"Present continuous",f:"I am working / she is working. Are you working?",u:"Lo que pasa ahora o es temporal, y planes ya acordados.",x:"En español decimos «¿qué haces?» para ahora mismo; en inglés es What are you doing?",tl:"s45-75",ex:`Be quiet! The baby {is sleeping}.|sleeps/sleeping|sleep|Ocurre en este momento: is + -ing.
+What {are you doing} right now?|do you do/you are doing|you / do|Right now pide continuo: are + sujeto + -ing.
+I {am staying} with a friend this week.|stay/staying|stay|Es una situación temporal.
+We {are meeting} Tom at six tonight. It's all arranged.|meet/are meet|meet|Un plan ya acordado se expresa con present continuous.
+Look! It {is snowing}.|snows/snowing|snow|Look! señala algo que pasa ahora.
+Why {are you crying}? What's wrong?|do you cry/you are crying|you / cry|Pregunta por algo que está pasando: are you + -ing.
+She {isn't working} today. She's ill.|doesn't work/not working|not / work|Es una excepción de hoy, no su rutina.
+More and more people {are learning} Chinese these days.|learns/is learning|learn|These days indica un cambio en curso. People es plural: are.`},
+{id:"past",g:"t",lv:"A2",n:"Past simple",f:"I worked / I went. Did you go? I didn't go.",u:"Acciones terminadas en un momento pasado.",x:"Did ya lleva el pasado: Did you go?, nunca Did you went?",tl:"d25",ex:`We {went} to Rome last summer.|have gone/go|go|Last summer es un momento terminado. Go es irregular: went.
+{Did you see} the match yesterday?|Did you saw/Have you seen|you / see|Tras did, el verbo va en forma base.
+I {didn't sleep} well last night.|didn't slept/haven't slept|not / sleep|Didn't + forma base.
+She {bought} a car two weeks ago.|has bought/buyed|buy|Ago pide past simple. Buy es irregular: bought.
+Where {were you} at ten o'clock last night?|did you be/was you|you / be|Be forma la pregunta sin did, y con you es were.
+He {broke} his arm when he was six.|has broken/broken|break|When he was six es un momento pasado concreto.
+They {didn't have} any money, so they walked home.|hadn't/didn't had|not / have|Have como verbo principal se niega con didn't have.
+When {did the film finish}?|did the film finished/the film finished|the film / finish|Did + sujeto + forma base.`},
+{id:"pastc",g:"t",lv:"B1",n:"Past continuous",f:"I was working / they were working.",u:"Una acción en desarrollo en el pasado, a menudo interrumpida por otra.",x:"La acción larga va en was/were + -ing; la que interrumpe, en past simple.",tl:"s15-45 d32",ex:`I {was having} a shower when the phone rang.|had/have had|have|La ducha estaba en curso cuando sonó el teléfono.
+What {were you doing} at nine last night?|did you doing/are you doing|you / do|Pregunta por una acción en curso en un momento pasado.
+We were walking home when it {started} to rain.|was starting/has started|start|La acción que interrumpe va en past simple.
+They {were playing} chess while I was cooking.|have played/was playing|play|Dos acciones simultáneas. They lleva were.
+She {wasn't listening} when the teacher explained it.|didn't listening/weren't listening|not / listen|She lleva wasn't + -ing.
+He fell while he {was running} for the bus.|has run/were running|run|While introduce la acción en curso.
+The sun {was shining} when we woke up.|has shone/shining|shine|Describe el escenario de fondo.
+I {was driving} home when I saw the accident.|have driven/am driving|drive|Conducir era la acción larga; ver el accidente, la corta.`},
+{id:"pp",g:"t",lv:"B1",n:"Present perfect",f:"I have worked / she has gone. Have you eaten?",u:"Experiencias, novedades y hechos pasados sin decir cuándo, o que continúan hoy.",x:"«Vivo aquí desde 2020» es I have lived here since 2020, no I live.",tl:"a15",ex:`{Have you ever been} to Scotland?|Did you ever been/Are you ever been|you / ever / be|Experiencia en la vida, sin fecha: have + ever + participio.
+I {have lived} here since 2020.|live/am living|live|Empezó en el pasado y continúa: present perfect, aunque en español usemos presente.
+She {has just left}. You can still catch her.|just leaves/is just leaving|just / leave|Just + present perfect: acaba de irse.
+We {haven't finished} yet.|don't finish/aren't finished it|not / finish|Yet en negativa va con present perfect.
+He {has worked} as a nurse for ten years, and he still loves it.|works/is working|work|For + periodo que llega hasta hoy.
+I {have already seen} this film. Let's watch another one.|already see/am already seeing|already / see|Importa el resultado ahora, no cuándo la viste.
+How long {have you known} each other?|do you know/are you knowing|you / know|How long hasta ahora pide present perfect.
+They {have never tried} sushi.|never have tried/are never tried|never / try|Never va entre have y el participio.`},
+{id:"vs",g:"t",lv:"B1",n:"¿Past simple o present perfect?",f:"I saw it yesterday. / I have seen it.",u:"Con un momento terminado, past simple. Sin fecha o con relación con ahora, present perfect.",x:"Decimos «he ido a París en 2019», pero en inglés una fecha obliga al past simple: I went.",tl:"d20 a35",ex:`I {saw} Marta yesterday.|have seen/have saw|see|Yesterday es un momento terminado.
+I {have lost} my keys. I can't get in!|was losing/lose|lose|Importa la consecuencia de ahora: no puedo entrar.
+Shakespeare {wrote} Hamlet more than 400 years ago.|has written/has wrote|write|Ago marca un momento terminado.
+{Have you finished} your homework yet?|Do you finish/Are you finish|you / finish|Yet conecta con ahora.
+When {did you arrive} in Spain?|have you arrived/you arrived|you / arrive|When pregunta por un momento concreto: past simple.
+She {has been} to Japan three times so far.|was/is|be|So far significa hasta ahora: present perfect.
+We {met} in 2018.|have met/have meet|meet|Una fecha obliga al past simple.
+My grandfather {lived} in Cuba when he was a child.|has lived/lives|live|When he was a child es una etapa terminada.`},
+{id:"ppf",g:"t",lv:"B1",n:"Past perfect",f:"I had worked / she had gone.",u:"Algo que ocurrió antes de otra acción pasada.",x:"Funciona como «había + participio» en español.",tl:"d12 d38",ex:`When we arrived, the train {had already left}.|has already left/already leaves|already / leave|El tren salió antes de que llegáramos.
+I couldn't pay because I {had forgotten} my wallet.|have forgotten/had forgot|forget|Olvidarla fue anterior. El participio es forgotten.
+She was nervous because she {had never flown} before.|has never flown/never flies|never / fly|Before, contado desde el pasado: had never.
+He told me he {had seen} the film twice.|has seen/had saw|see|Lo vio antes de contármelo.
+The house was quiet. Everyone {had gone} to bed.|has gone/had went|go|Se acostaron antes. Go, went, gone.
+After they {had eaten}, they went for a walk.|have eaten/had ate|eat|Primero comieron, después pasearon.
+I recognised him because we {had met} before.|have met/had meet|meet|El encuentro fue anterior a reconocerlo.
+The patient {had taken} the tablet before the doctor arrived.|has taken/had took|take|Tomarla fue anterior a la llegada.`},
+{id:"fut",g:"t",lv:"A2",n:"Will y going to",f:"I will help. / I am going to study.",u:"Will: decisiones del momento, promesas y opiniones. Going to: intenciones previas e indicios claros.",x:"«Te ayudo» como ofrecimiento es I'll help you, no I help you.",tl:"d85",ex:`The phone's ringing. I {will answer} it!|answer/am going to answering|answer (decides ahora)|Decisión tomada en el momento: will.
+Look at those clouds! It {is going to rain}.|rains/will to rain|rain (hay indicios)|Hay un indicio visible: going to.
+I promise I {won't tell} anyone.|don't tell/am not telling|not / tell (promesa)|Las promesas van con will o won't.
+We've decided. We {are going to buy} a flat.|buy/will to buy|buy (intención)|Intención decidida antes: going to.
+That bag looks heavy. I {will carry} it for you.|carry/carried|carry (ofrecimiento)|Ofrecimiento espontáneo: will.
+I think Spain {will win} the match.|wins/is win|win (opinión)|Opinión sobre el futuro con I think: will.
+{Are you going to study} medicine after school?|Do you go to study/You going to study|you / study (intención)|Pregunta por una intención: are you going to.
+I'll call you when I {get} home.|will get/am going to get|get|Tras when con sentido futuro se usa presente, no will.`},
+{id:"tim",g:"p",lv:"A2",n:"In, on, at de tiempo",f:"at 5:00 · on Monday · in July",u:"At: horas y night. On: días y fechas. In: meses, años, estaciones y partes del día.",x:"«Por la mañana» es in the morning, pero «el lunes por la mañana» es on Monday morning.",ex:`The class starts {at} half past nine.|in/on||Las horas van con at.
+I was born {in} 1999.|on/at||Los años van con in.
+We don't work {on} Sundays.|in/at||Los días van con on.
+My birthday is {on} the third of May.|in/at||Las fechas con día van con on.
+It's very hot here {in} August.|on/at||Los meses van con in.
+I can't sleep {at} night.|in/on||Expresión fija: at night.
+Let's have breakfast together {on} Saturday morning.|in/at||Si aparece el día de la semana, manda on.
+She studies better {in} the morning.|on/at||Partes del día: in the morning, in the afternoon.`},
+{id:"pla",g:"p",lv:"A2",n:"In, on, at de lugar",f:"at the door · on the table · in the box",u:"In: dentro. On: sobre una superficie. At: un punto o lugar de actividad.",x:"Las tres pueden ser «en»: piensa si es interior, superficie o punto.",ex:`Your glasses are {on} the table.|in/at||Sobre una superficie: on.
+There's some milk {in} the fridge.|on/at||Dentro de un espacio: in.
+Someone is {at} the door.|in/to||Un punto concreto: at the door.
+They live {in} Bilbao.|at/on||Ciudades y países: in.
+There's a beautiful picture {on} the wall.|in/at||La pared es una superficie: on.
+I'm {at} home this evening.|in/on||Expresión fija: at home.
+Our flat is {on} the second floor.|in/at||Las plantas de un edificio van con on.
+Let's meet {at} the bus stop.|in/into||Un punto de encuentro: at.`},
+{id:"mov",g:"p",lv:"A2",n:"Movimiento y transporte",f:"go to · get into · by bus",u:"To: destino. Into: hacia dentro. By: medio de transporte.",x:"«Llegar a» nunca es arrive to: es arrive in (ciudad o país) o arrive at (edificio, lugar).",ex:`We're going {to} the beach.|at/in||Go to + destino.
+I go to work {by} train.|in/with||Medio de transporte sin artículo: by.
+We arrived {at} the airport very early.|to/on||Arrive at + edificio o lugar concreto.
+They arrived {in} London on Friday.|to/at||Arrive in + ciudad o país.
+She got {into} the car and drove away.|to/at||Entrar en un coche: get into.
+We walked {across} the bridge.|into/between||Across: de un lado a otro.
+He goes to school {on} foot.|by/with||Excepción: on foot, no by foot.
+The cat jumped {off} the roof.|of/at||Off indica separación de una superficie. Con una sola f, of, es otra palabra.`},
+{id:"vp",g:"p",lv:"B1",n:"Verbo + preposición",f:"listen to · depend on · wait for",u:"Muchos verbos exigen una preposición fija que hay que memorizar.",x:"Rara vez coincide con el español: depender de es depend on; soñar con es dream about.",ex:`It depends {on} the weather.|of/from||Depend on, aunque en español sea «de».
+Are you listening {to} me?|at/for||Listen siempre lleva to antes del objeto.
+I'm waiting {for} the bus.|to/at||Wait for: esperar a alguien o algo.
+What are you thinking {about}?|in/on||Think about: pensar en.
+This jacket belongs {to} my brother.|of/for||Belong to: pertenecer a.
+She spent all her money {on} clothes.|in/for||Spend money on something.
+He apologised {for} being late.|of/by||Apologise for + -ing.
+Who is going to pay {for} the drinks?|by/of||Pay for lo que compras.`},
+{id:"ap",g:"p",lv:"B1",n:"Adjetivo + preposición",f:"good at · interested in · afraid of",u:"Cada adjetivo tiene su preposición. Si sigue un verbo, va en -ing.",x:"«Casado con» es married to, no married with.",ex:`She's very good {at} maths.|in/on||Good at una materia o habilidad.
+I'm interested {in} history.|on/for||Interested in.
+My son is afraid {of} dogs.|to/at||Afraid of.
+He's married {to} a doctor.|with/of||Married to, aunque en español sea «con».
+We are proud {of} you.|to/for||Proud of.
+This town is famous {for} its cheese.|by/of||Famous for: conocido por.
+Your bag is different {from} mine.|of/that||Different from.
+Are you worried {about} the exam?|of/for||Worried about: preocupado por.`},
+{id:"fsa",g:"p",lv:"B1",n:"For, since, ago, during",f:"for two hours · since Monday · two days ago",u:"For: duración. Since: punto de inicio. Ago: hace, desde ahora. During: durante algo.",x:"«Durante dos horas» es for two hours. During va con un nombre: during the film.",ex:`I've lived here {for} six years.|since/during||Six years es una duración: for.
+She's been ill {since} Monday.|for/from||Monday es el inicio: since.
+I met him three years {ago}.|since/for||Ago va detrás del tiempo.
+He fell asleep {during} the film.|for/while||During + nombre.
+We waited {for} two hours.|during/since||Duración: for, aunque en español digamos «durante».
+I haven't eaten {since} breakfast.|for/during||Breakfast es el punto de inicio.
+Someone phoned {while} you were out.|during/for||While + sujeto + verbo.
+We must finish this {by} Friday at the latest.|until/for||By marca el plazo límite; until, que algo continúa hasta entonces.`},
+{id:"c0",g:"c",lv:"A2",n:"Condicional cero",f:"If + presente, presente",u:"Lo que siempre pasa cuando se cumple la condición.",x:"No lleva will: es una verdad general, no un caso concreto.",ex:`If you heat ice, it {melts}.|melted/would melt|melt|Hecho general: presente en las dos partes.
+If I drink coffee at night, I never {sleep}.|slept/would sleep|sleep|Never describe algo que siempre pasa: presente.
+Plants die if they {don't get} water.|won't get/didn't get|not / get|Tras if, presente.
+If you {mix} blue and yellow, you get green.|will mix/mixed|mix|If + presente, nunca will.
+My baby always cries when she {is} hungry.|will be/were|be|When funciona aquí como if: presente.
+If the alarm {rings}, leave the building.|will ring/rang|ring|Con una instrucción también se usa if + presente.
+If a patient {has} a high temperature, we always tell the doctor.|will have/had|have|Es un protocolo habitual: presente.
+What {do you do} if you usually miss the last bus?|did you do/would you do|you / do|Pregunta por una costumbre: presente.`},
+{id:"c1",g:"c",lv:"B1",n:"Primer condicional",f:"If + presente, will + verbo",u:"Algo posible en el futuro.",x:"Nunca pongas will justo después de if.",ex:`If it {rains}, we'll stay at home.|will rain/rained|rain|Tras if, presente aunque hable del futuro.
+If you study, you {will pass} the exam.|would pass/passed|pass|El resultado probable va con will.
+I'll call you if I {need} help.|will need/needed|need|If + presente, aunque vaya en segundo lugar.
+If we don't hurry, we {will miss} the train.|would miss/missed|miss|Consecuencia futura: will.
+What will you do if she {says} no?|will say/said|say|If + presente. She lleva -s.
+If you {don't leave} now, you'll be late.|won't leave/didn't leave|not / leave|La negación tras if es don't, no won't.
+She {won't come} if you don't invite her.|wouldn't come/didn't come|not / come|Resultado futuro negativo: won't.
+If I see Ana tomorrow, I {will tell} her.|would tell/told|tell|Posibilidad real: will.`},
+{id:"c2",g:"c",lv:"B1",n:"Segundo condicional",f:"If + pasado, would + verbo",u:"Situaciones imaginarias o poco probables ahora o en el futuro.",x:"«Si tuviera» es If I had, nunca If I would have.",ex:`If I {had} more time, I would learn to paint.|would have/have|have|Si tuviera: if + pasado.
+If I won the lottery, I {would travel} the world.|will travel/travelled|travel|Resultado imaginario: would.
+If I {were} you, I'd see a doctor.|would be/am|be (formal)|Consejo clásico: If I were you.
+What would you do if you {found} a wallet?|would find/find|find|If + pasado, sin would.
+She would be happier if she {didn't work} so much.|wouldn't work/doesn't work|not / work|Negación tras if: didn't.
+If we lived near the sea, we {would swim} every day.|will swim/swam|swim|Situación imaginaria: would.
+I {wouldn't do} that if I were you.|won't do/didn't do|not / do|Consejo negativo: wouldn't.
+If he {spoke} English, he could work abroad.|would speak/speaks|speak|Could indica una situación imaginaria: if + pasado.`},
+{id:"unl",g:"c",lv:"B1",n:"Unless, when, as soon as",f:"unless + presente · when + presente",u:"Unless equivale a if... not. When y as soon as hablan de algo que se espera.",x:"Unless ya es negativo: no añadas otro not.",ex:`You won't pass {unless} you study.|if/when||Unless = si no estudias.
+I won't go unless you {come} with me.|don't come/will come|come|Unless ya niega, y va con presente.
+I'll text you as soon as I {arrive}.|will arrive/arrived|arrive|As soon as + presente para el futuro.
+We can't start {until} everyone is here.|unless that/by||Until: hasta que.
+{If} I have time tomorrow, I'll help you, but I'm not sure.|Unless/As soon as||Es posible, no seguro: if.
+We'll leave when the rain {stops}.|will stop/stopped|stop|When + presente con sentido futuro.
+Take an umbrella {in case} it rains.|unless/until||In case: por si acaso.
+I'll wait here until you {finish}.|will finish/finished|finish|Until + presente, nunca will.`},
+{id:"c3",g:"c",lv:"Extra",n:"Tercer condicional",f:"If + had + participio, would have + participio",u:"Imaginar un pasado distinto. Ya apunta a B2.",x:"«Si hubiera sabido» es If I had known, no If I would have known.",ex:`If I {had known}, I would have told you.|would have known/knew|know|Si hubiera sabido: had + participio.
+If she had studied, she {would have passed}.|would pass/had passed|pass|Resultado pasado imaginario: would have + participio.
+We wouldn't have got lost if we {had taken} a map.|would have taken/took|take|If + had + participio.
+If you had called me, I {would have come}.|would come/will have come|come|Would have + participio: come.
+If it {hadn't rained}, we would have gone out.|wouldn't have rained/didn't rain|not / rain|Negación: hadn't + participio.
+They {would have won} if he hadn't been ill.|had won/would win|win|Win, won, won.
+What would you have done if you {had lost} your passport?|would have lost/lost|lose|If + had + participio.
+I {wouldn't have bought} it if I had seen the price.|didn't buy/hadn't bought|not / buy|Negación: wouldn't have + participio.`}
+];
+// Hueco de texto: {respuesta/error/error~regla~explicación}
+const TEXTS = [
+{n:"The night shift",es:"El turno de noche",lv:"A2",t:`Laura is a nurse. She {works/work/is work~ps~Con she, el verbo lleva -s.} in a big hospital in Madrid. She usually starts {at/in/on~tim~Las horas van con at.} ten o'clock and goes home in the morning. Tonight she {is looking/looks/look~pc~Tonight y la escena actual piden continuo.} after six patients. One of them is afraid {of/to/from~ap~Afraid of.} needles, so Laura is talking to him about football. "If you {relax/will relax/relaxed~c1~Tras if, presente.}, it won't hurt," she says.`},
+{n:"A bad start",es:"Un mal comienzo",lv:"B1",t:`Last Monday I {woke up/have woken up/wake up~vs~Last Monday es un momento terminado.} late because I {had forgotten/have forgotten/was forgetting~ppf~Olvidarlo fue anterior a despertarse tarde.} to set the alarm. While I {was running/ran up/have run~pastc~While introduce la acción en curso.} to the station, it started to rain. When I arrived {at/to/in~mov~Arrive at + lugar concreto.} the platform, the train was leaving. I waited {for/during/since~fsa~Duración: for.} forty minutes. If I {had/would have/have~c2~Situación imaginaria: if + pasado.} a car, I would never take that train again!`},
+{n:"Moving abroad",es:"Mudarse al extranjero",lv:"B1",t:`Diego {has lived/lives/is living~pp~Con since y sentido de hasta hoy: present perfect.} in Dublin since March. He moved there {in/on/at~tim~Las estaciones van con in.} spring because he wanted to improve his English. At first he {didn't understand/didn't understood/hasn't understood~past~Didn't + forma base.} anything, but now he is quite good {at/in/on~ap~Good at una habilidad.} it. He says it depends {on/of/from~vp~Depend on.} the accent. Next year he {is going to look/looks/will to look~fut~Intención para el futuro: going to.} for a better job. He won't come back {unless/if/when~unl~Unless = si no echa de menos a su familia.} he misses his family too much.`},
+{n:"The lost phone",es:"El móvil perdido",lv:"B1",t:`"{Have you seen/Do you see/Are you seeing~pp~Resultado que importa ahora: present perfect.} my phone?" asked Marta. "I {had/have had/have~vs~Ten minutes ago es un momento terminado.} it ten minutes ago." Her brother was watching TV and {wasn't listening/didn't listening/isn't listening~pastc~Acción en curso en el pasado: was + -ing.}. "If I {were/am/would be~c2~Consejo: If I were you.} you, I would look in the kitchen," he said at last. She opened the fridge. The phone was there, {on/at/to~pla~Sobre una superficie: on.} the top shelf, next to the milk. "I {will never do/never do/never did~fut~Promesa: will.} that again," she promised.`},
+{n:"Weekend plans",es:"Planes de fin de semana",lv:"A2",t:`{Are you doing/You do/Do you doing~pc~Planes acordados: present continuous.} anything on Saturday? Some friends and I are going {to/at/in~mov~Go to + destino.} the mountains. We {go/are go/goes~ps~Rutina: every month, present simple.} there every month. We'll leave {on/in/at~tim~Con el día de la semana, on.} Saturday morning, and if the weather {is/will be/would be~c1~Tras if, presente.} good, we'll have lunch by the lake. I'll call you when I {know/will know/knew~unl~When + presente con sentido futuro.} the exact time. Bring a coat: it's always cold there {at/in/on~tim~Expresión fija: at night.} night.`},
+{n:"A letter to my younger self",es:"Una carta a mi yo más joven",lv:"B1",t:`Dear me, I {am writing/write/writing~pc~Está ocurriendo ahora.} to you from the future. Don't worry so much {about/of/for~ap~Worried y worry llevan about.} exams. You {passed/have passed/pass~past~In 2024 es un momento terminado.} all of them in 2024. Listen {to/at/for~vp~Listen to.} your friends, and spend less time {on/in/for~vp~Spend time on something.} your phone. If you eat well and sleep enough, you always {feel/felt/would feel~c0~Algo que siempre se cumple: presente.} better. I {have learned/learn/am learn~pp~Hasta ahora, sin fecha: present perfect.} a lot since then, but I'm still the same person.`}
+];
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),KEY="gram-en-b1";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const R=Object.fromEntries(RULES.map(r=>[r.id,r])),EX={};
+for(const r of RULES)r.items=r.ex.split("\n").map((l,i)=>{const [s,d,cue,why]=l.split("|"),m=s.match(/^(.*?)\{(.+?)\}(.*)$/);return EX[r.id+":"+i]={id:r.id+":"+i,r:r.id,a:m[1],ans:m[2],b:m[3],ds:d.split("/"),cue,why}});
+TEXTS.forEach((t,n)=>{t.parts=t.t.split(/\{.+?\}/);t.items=[...t.t.matchAll(/\{(.+?)\}/g)].map((m,i)=>{const [o,r,why]=m[1].split("~"),[ans,...ds]=o.split("/"),id=`x${n}:${i}`;
+  const a=t.parts[i].split(/(?<=[.!?]"?) /).pop(),b=t.parts[i+1].split(/(?<=[.!?]"?) /)[0];return EX[id]={id,r,ans,ds,why,cue:"",a,b,tx:n,ix:i}})});
+
+/* progreso: log = [[hora, regla, acierto 0/1, ejercicio, respuesta dada]]; todo lo demás se calcula de aquí */
+let S={log:[],d:{},r:0,mode:"mix"};
+const day=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+const merge=(a,b)=>{const r=Math.max(a.r||0,b.r||0),m=new Map();for(const e of[...b.log,...a.log])if(e[0]>r)m.set(e[0]+e[3],e);
+  const d={};if((b.r||0)==r)Object.assign(d,b.d);if((a.r||0)==r)for(const k in a.d)d[k]=Math.max(a.d[k],d[k]||0);
+  return{...a,r,d,log:[...m.values()].sort((x,y)=>x[0]-y[0]).slice(-1000)}};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x?.log)S={...S,...x}}catch{}
+let ref=null,timer,busy=false,again=false;
+async function push(){if(!ref)return;if(busy){again=true;return}busy=true;
+  try{const s=await ref.get();if(s.exists&&s.data().json)S=merge(S,JSON.parse(s.data().json));else if(s.metadata?.fromCache)throw 0;
+    await ref.set({json:JSON.stringify(S)});$("sync").textContent="Progreso guardado en tu cuenta."}
+  catch{$("sync").textContent="No se ha podido sincronizar. Tu progreso sigue guardado en este dispositivo."}
+  busy=false;if(again){again=false;push()}}
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+function save(){local();clearTimeout(timer);timer=setTimeout(push,1500)}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&timer){clearTimeout(timer);push()}});
+
+const hist=r=>S.log.filter(e=>e[1]==r).slice(-8).map(e=>e[2]);
+const fails=r=>hist(r).filter(x=>!x).length;
+function state(r){const h=hist(r),k=h.length-fails(r);return!h.length?"Sin empezar":h.length>=6&&k/h.length>=.8?"Dominada":k/h.length<.7?"A reforzar":"En marcha"}
+function pending(){const m={};for(const e of S.log)(m[e[3]]??=[]).push(e[2]);return Object.keys(m).filter(i=>EX[i]&&m[i].includes(0)&&!(m[i].at(-1)&&m[i].at(-2)))}
+const last=id=>S.log.findLast?.(e=>e[3]==id)?.[0]||0;
+const variant=(r,not)=>{const a=shuf(R[r].items).filter(x=>!not.includes(x.id)).sort((x,y)=>last(x.id)-last(y.id));return a[0]};
+
+/* vistas */
+let view="home",Q=null;
+function show(v){view=v;for(const k of["home","texts","rules","play"])$(k).hidden=k!=v;$("hero").hidden=v!="home";
+  for(const k of["home","texts","rules"])v==k?$("n-"+k).setAttribute("aria-current","page"):$("n-"+k).removeAttribute("aria-current");
+  ({home,texts,rules}[v]||(()=>{}))();scrollTo(0,0)}
+document.querySelector("nav").onclick=e=>{if(e.target.dataset.v)show(e.target.dataset.v)};
+const marks=r=>{const h=hist(r);return`<span class="h" role="img" aria-label="${h.filter(x=>x).length} aciertos de ${h.length}">${Array.from({length:8},(_,i)=>`<i class="${i<h.length?h[i]?"y":"n":""}"></i>`).join("")}</span>`};
+const fixed=(e,given)=>`${esc(e.a)}<del>${esc(given)}</del> <span class="pen">${esc(e.ans)}</span>${esc(e.b)}`;
+function home(){
+  const has=S.log.length,p=pending(),bad=[],seen={};
+  for(const e of[...S.log].reverse())if(!e[2]&&e[4]&&EX[e[3]]&&!seen[e[3]]&&p.includes(e[3])){seen[e[3]]=1;bad.push(fixed(EX[e[3]],e[4]));if(bad.length==3)break}
+  const demo=[["past:0","have gone"],["vp:0","of"],["c2:0","would have"]].map(([i,g])=>fixed(EX[i],g));
+  $("paper").innerHTML=`<p class="mut" style="color:#565d7a">${bad.length?"Tus últimos fallos":"Ejemplo: errores típicos"}</p>`+(bad.length?bad:demo).map(x=>`<p lang="en">${x}</p>`).join("");
+  const weak=RULES.filter(r=>fails(r.id)).sort((a,b)=>fails(b.id)-fails(a.id)).slice(0,2).map(r=>r.n);
+  $("msg").textContent=!has?"Haz una prueba de 18 preguntas y la app sabrá qué reglas tienes que reforzar.":weak.length?`Hoy toca sobre todo: ${weak.join(" y ")}.`:"Vas sin fallos recientes. Hoy practicas un poco de todo.";
+  $("start").textContent=has?"Practicar mis fallos":"Hacer la prueba inicial";
+  $("modes").innerHTML=[["mix","Mixto"],["pick","Con opciones"],["write","Escribiendo"]].map(([k,n])=>`<button data-m="${k}" aria-pressed="${S.mode==k}">${n}</button>`).join("");
+  $("groups").innerHTML=Object.entries(GROUPS).map(([g,n])=>`<h2>${n}</h2><div class="list">${RULES.filter(r=>r.g==g).map(r=>`<button data-r="${r.id}"><b>${r.n}</b><span class="mut">${r.lv}</span>${marks(r.id)}<span class="mut">${state(r.id)}</span></button>`).join("")}</div>`).join("");
+  let n=0,d=day();if(!S.d[d])d--;while(S.d[d]){n++;d--}
+  $("stats").innerHTML=[[RULES.filter(r=>state(r.id)=="Dominada").length,`reglas dominadas de ${RULES.length}`],[p.length,p.length==1?"fallo pendiente":"fallos pendientes"],[n,n==1?"día seguido":"días seguidos"]].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join("");
+  $("rz").innerHTML='<button class="alt" id="reset">Borrar mi progreso</button>'}
+$("modes").onclick=e=>{const m=e.target.dataset.m;if(m){S.mode=m;save();home();$("modes").querySelector(`[data-m=${m}]`).focus()}};
+$("groups").onclick=e=>{const b=e.target.closest("[data-r]");if(b)practise(b.dataset.r)};
+$("rz").onclick=e=>{const i=e.target.id;if(i=="reset")$("rz").innerHTML='<p style="margin-bottom:8px">Se borrarán tus respuestas y tu racha. No se puede deshacer.</p><button class="alt" id="ry">Sí, borrar</button> <button class="alt" id="rno">Cancelar</button>';
+  else if(i=="ry"){S={...S,log:[],d:{},r:Date.now()};save();home()}else if(i=="rno")home()};
+function texts(){$("tl").innerHTML=TEXTS.map((t,n)=>{const l=t.items.map(x=>S.log.findLast?.(e=>e[3]==x.id)).filter(Boolean);return`<button data-x="${n}"><b lang="en">${esc(t.n)}</b><span class="mut">${t.lv}</span><span class="mut">${esc(t.es)}. ${t.items.length} huecos${l.length==t.items.length?`, ${l.filter(e=>e[2]).length} aciertos la última vez`:""}</span></button>`}).join("")}
+$("tl").onclick=e=>{const b=e.target.closest("[data-x]");if(b)begin(TEXTS[b.dataset.x].items,{x:+b.dataset.x})};
+function line(s){if(!s)return"";const X=v=>20+v*4.2;let o='<path d="M10 40H440M432 34l9 6-9 6" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M272 24V56" stroke="var(--ink)" stroke-width="2"/><g font-size="14" fill="var(--mut)"><text x="272" y="74" text-anchor="middle">ahora</text><text x="10" y="74">pasado</text><text x="440" y="74" text-anchor="end">futuro</text></g>';
+  for(const t of s.split(" ")){const [a,b]=t.slice(1).split("-").map(Number);o+=t[0]=="d"?`<circle cx="${X(a)}" cy="40" r="8" fill="var(--red)"/>`:`<path d="M${X(a)} 40H${t[0]=="a"?272:X(b)}" stroke="var(--link)" stroke-width="10" stroke-linecap="round" opacity=".75"/>`}
+  return`<svg viewBox="0 0 450 82" role="img" aria-label="Línea de tiempo">${o}</svg>`}
+const theory=r=>`<div class="th">${line(r.tl)}<dl><dt>Forma</dt><dd lang="en">${esc(r.f)}</dd><dt>Uso</dt><dd>${esc(r.u)}</dd><dt>Ojo</dt><dd>${esc(r.x)}</dd></dl></div>`;
+function rules(){$("rules").innerHTML=Object.entries(GROUPS).map(([g,n],i)=>`<h2 style="margin-top:${i?34:0}px">${n}</h2>`+RULES.filter(r=>r.g==g).map(r=>`<details><summary>${r.n} <span class="mut">${r.lv}</span></summary><div>${theory(r)}<button class="go" data-r="${r.id}">Practicar esta regla</button></div></details>`).join("")).join("")}
+$("rules").onclick=e=>{if(e.target.dataset.r)practise(e.target.dataset.r)};
+
+/* sesiones */
+function practise(r){begin(shuf(R[r].items).sort((a,b)=>last(a.id)-last(b.id)),{})}
+$("start").onclick=()=>{
+  if(!S.log.length)return begin(shuf(RULES.filter(r=>r.id!="c3")).map(r=>variant(r.id,[])),{test:1});
+  const it=shuf(pending()).slice(0,4).map(i=>EX[i]),n={};for(const x of it)n[x.r]=(n[x.r]||0)+1;
+  const pool=RULES.filter(r=>r.id!="c3"||hist("c3").length);
+  for(let g=0;it.length<12&&g<200;g++){const w=pool.map(r=>(n[r.id]||0)>=3?0:(hist(r.id).length?1:2)+3*fails(r.id));let k=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while((k-=w[i])>0&&i<w.length-1)i++;
+    const x=variant(pool[i].id,it.map(y=>y.id));if(x){it.push(x);n[x.r]=(n[x.r]||0)+1}}
+  begin(shuf(it),{})};
+function make(x,o){const h=hist(x.r),k=x.cue&&!o.test&&x.tx==null&&(S.mode=="write"||S.mode=="mix"&&h.length>=3&&h.at(-1)&&h.at(-2))?"write":"pick";return{id:x.id,k,o:shuf([x.ans,...x.ds])}}
+function begin(xs,o){Q={it:xs.map(x=>make(x,o)),i:0,n:xs.length,o,res:[]};show("play");draw()}
+function body(x,q){
+  const mid=q.a==null?'<span class="gap">&nbsp;</span>':q.r?`<span class="f">${esc(x.ans)}</span>`:`${q.a?`<del>${esc(q.a)}</del> `:""}<span class="pen">${esc(x.ans)}</span>`;
+  if(x.tx!=null&&Q.o.x!=null){const t=TEXTS[x.tx];return t.parts.map((p,i)=>esc(p)+(i<t.items.length?i<x.ix?`<span class="f">${esc(t.items[i].ans)}</span>`:i==x.ix?mid:"____":"")).join("")}
+  return esc(x.a)+mid+esc(x.b)}
+function draw(){
+  if(Q.i>=Q.it.length)return end();
+  const q=Q.it[Q.i],x=EX[q.id],a=$("acts");$("pb").style.width=Q.i/Q.it.length*100+"%";$("pn").textContent=`${Q.i+1} de ${Q.it.length}`;
+  $("card").className=x.tx!=null&&Q.o.x!=null?"tx":"";$("card").lang="en";$("card").innerHTML=body(x,q);
+  $("rn").textContent=q.extra?`Otro intento con la misma regla: ${R[x.r].n}`:q.a!=null?R[x.r].n:q.k=="write"?`Escribe la forma correcta: ${x.cue}`:"Elige la opción correcta";
+  if(q.a==null){$("fb").innerHTML="";
+    if(q.k=="write"){if(q.extra)$("rn").textContent+=` (${x.cue})`;a.innerHTML='<form style="display:grid;gap:10px"><input id="ans" aria-label="Tu respuesta" placeholder="Tu respuesta" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="go">Comprobar</button><button type="button" class="alt" id="idk">No lo sé</button></form>';$("ans").focus({preventScroll:true})}
+    else a.innerHTML=q.o.map(o=>`<button class="o" lang="en" data-o="${esc(o)}">${esc(o)}</button>`).join("");return}
+  $("fb").innerHTML=`<b style="color:var(${q.r?"--link":"--red"})">${q.r?"Correcto":"No es correcto"}</b><p>${esc(x.why)}</p>`+(q.r?"":`<details><summary>Ver la regla: ${R[x.r].n}</summary><div>${theory(R[x.r])}</div></details>`);
+  a.innerHTML='<button class="go" id="next">Siguiente</button>';$("next").focus({preventScroll:true});$("next").scrollIntoView({block:"nearest"})}
+const LONG=[[/\bwon't\b/g,"will not"],[/\bcan't\b/g,"can not"],[/n't\b/g," not"],[/'ll\b/g," will"],[/'ve\b/g," have"],[/'re\b/g," are"],[/'m\b/g," am"]];
+const norm=s=>{s=s.toLowerCase().replace(/[’`´]/g,"'");for(const [a,b]of LONG)s=s.replace(a,b);return s.replace(/[.?!,]/g,"").trim().replace(/\s+/g," ")};
+function right(v,x){const t=norm(x.ans),s=norm(v),neg=z=>z.replace(/^(do|does|did|is|are|was|were|have|has|had|will|would) not/,"$1 not");
+  return[s,s.replace(/'s\b/g," is"),s.replace(/'s\b/g," has"),s.replace(/'d\b/g," had"),s.replace(/'d\b/g," would")].some(z=>neg(z)==t)||(t=="were"&&s=="was"&&x.id=="c2:2")}
+function answer(v,r){const q=Q.it[Q.i],x=EX[q.id];if(q.a!=null)return;q.a=v;q.r=r;
+  S.log.push([Date.now(),x.r,r?1:0,x.id,r?"":v.slice(0,60)]);const t=day();S.d[t]=(S.d[t]||0)+1;if(!q.extra)Q.res.push([x.r,r?1:0,x.id,v]);
+  if(!r&&!Q.o.test&&Q.it.filter(y=>y.extra).length<6){const y=variant(x.r,Q.it.map(z=>z.id))||variant(x.r,[x.id]);if(y){const m=make(y,Q.o);m.extra=1;Q.it.splice(Q.o.x!=null?Q.it.length:Math.min(Q.i+3,Q.it.length),0,m)}}
+  save();draw()}
+$("acts").onclick=e=>{const b=e.target.closest("button");if(!b||!Q)return;
+  if(b.dataset.o)answer(b.dataset.o,b.dataset.o==EX[Q.it[Q.i].id].ans);else if(b.id=="idk")answer("",false);else if(b.id=="next"){Q.i++;draw();scrollTo(0,0)}
+  else if(b.id=="more"){Q=null;$("start").click()}else if(b.id=="done"){Q=null;show("home")}else if(b.dataset.r)practise(b.dataset.r)};
+$("acts").onsubmit=e=>{e.preventDefault();const v=$("ans").value.trim();if(v)answer(v,right(v,EX[Q.it[Q.i].id]))};
+document.addEventListener("keydown",e=>{if(view!="play"||!Q||e.target.tagName=="INPUT")return;$("acts").querySelectorAll(".o")[e.key-1]?.click()});
+$("quit").onclick=()=>{Q=null;show("home")};
+function end(){const m={};for(const [r,k]of Q.res)(m[r]??=[0,0])[k]++;const w=Object.keys(m).filter(r=>m[r][0]).sort((a,b)=>m[b][0]-m[a][0]);
+  $("pb").style.width="100%";$("pn").textContent=$("rn").textContent="";$("fb").innerHTML="";$("card").className="tx";$("card").lang="es";
+  $("card").innerHTML=`<p style="font-size:40px;font-weight:700;line-height:1.2">${Q.res.filter(x=>x[1]).length} de ${Q.n}</p><p>${w.length?"Esto es lo que más te conviene repasar:":"Sin un solo fallo a la primera."}</p>`+w.slice(0,5).map(r=>`<p style="margin-top:12px"><b>${R[r].n}</b><br><span class="mut">${esc(R[r].x)}</span></p>`).join("");
+  $("acts").innerHTML='<button class="go" id="more">'+(w.length?"Practicar mis fallos":"Seguir practicando")+"</button>"+(w[0]?`<button class="alt" data-r="${w[0]}">Solo ${R[w[0]].n}</button>`:"")+'<button class="alt" id="done">Volver al inicio</button>'}
+
+/* arranque */
+const hot=self.claude?.hot;
+function start(d){if(d?.view){Q=d.Q;show(d.view=="play"&&!Q?"home":d.view);if(view=="play"){draw();if(d.v&&$("ans"))$("ans").value=d.v}}else show("home")}
+hot?.snapshot?.(()=>({view,Q,v:$("ans")?.value}));
+hot?.ready?hot.ready(start):start(hot?.data);
+if(self.claude?.use)Promise.all([claude.use("db"),claude.use("user")]).then(async([db,u])=>{if(!db||!u)return;const id=await u.id();if(!id)return;ref=db.doc("data/users/"+id+"/grammar");
+  const s=await ref.get();if(s.exists&&s.data().json){S=merge(S,JSON.parse(s.data().json));local();$("sync").textContent="Progreso guardado en tu cuenta.";if(view!="play")show(view)}}).catch(()=>{});
+self.__t={EX,right};
+}
+</script>
+</body></html>

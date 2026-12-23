@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vocabulario inglés A1–B1</title>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vocabulario">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1512);--ink:light-dark(#14201a,#eef4f0);--soft:light-dark(#edf1ee,#1b2520);--mut:light-dark(#53625a,#a3b3aa);--line:light-dark(#cbd4ce,#34433b);--green:light-dark(#00673a,#00512e);--link:light-dark(#00673a,#6fd3a1);--yel:#ffd21f;--red:light-dark(#c4161c,#ff8a85)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Overpass,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.08;font-weight:800;text-wrap:balance}h2{font-size:26px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;background:none;border-radius:8px}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px;box-shadow:0 0 0 2px #14201a}
+.in{max-width:1080px;margin:auto;padding-inline:max(4vw,16px)}[hidden]{display:none!important}
+.go{background:var(--yel);color:#14201a;font-weight:800;padding:12px 22px}.alt{border:2px solid var(--line);font-weight:600;padding:8px 18px}
+.mut{color:var(--mut);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>nav a{margin-left:auto;color:#fff;font-weight:700;padding:10px 4px;min-height:44px}@media(max-width:400px){nav button{padding-inline:9px!important;font-size:16px}nav a{font-size:16px}}</style></head><body>
+<style>
+header{background:var(--green);color:#fff}nav{display:flex;gap:6px;padding-block:10px}
+nav button{padding:8px 14px;font-weight:600}nav button[aria-current=page]{background:#fff;color:#00512e}
+#hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;padding-block:14px 34px}
+#hero h1{font-size:clamp(32px,5vw,50px)}#hero p{margin:12px 0 20px;max-width:34ch}
+#sign{width:100%;display:block}#sign g[role=button]{cursor:pointer}#sign g:focus-visible{outline:3px solid #fff}
+@media(max-width:680px){#hero{grid-template-columns:minmax(0,1fr);gap:18px;padding-block:6px 24px}#sign{order:-1}#hero .go{width:100%}#hero p{margin:8px 0 14px}}
+</style>
+<header><div class="in"><nav aria-label="Secciones"><button id="n-home" data-v="home" aria-current="page">Practicar</button><button id="n-list" data-v="list">Palabras</button><a href="./index.html">Menú</a></nav>
+<div id="hero"><div><h1>Vocabulario inglés hasta B1</h1><p id="today">Elige tu nivel en la señal y empieza.</p><button class="go" id="start">Empezar sesión de hoy</button></div>
+<svg id="sign" viewBox="0 0 400 250" role="group" aria-label="Elige nivel"></svg></div></div></header>
+<style>
+main{padding-block:28px 56px}
+#modes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}#modes button,#filt button{border:2px solid var(--line);padding:6px 16px;font-weight:600}
+#modes [aria-pressed=true],#filt [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:32px;margin-top:10px}
+#themes button{text-align:left;border-top:1px solid var(--line);border-radius:0;padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+#themes b{font-size:19px}#themes button:hover b{text-decoration:underline}.bar{grid-column:1/-1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:light-dark(#9cc9b1,#3d7258)}.bar i+i{background:light-dark(#00673a,#6fd3a1)}
+#stats{display:flex;flex-wrap:wrap;gap:12px 40px;margin:40px 0 14px;padding-top:22px;border-top:4px solid var(--ink)}#stats b{display:block;font-size:44px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+</style>
+<main class="in"><section id="home"><h2>Cómo quieres practicar</h2><div id="modes"></div><p class="mut" id="mdesc"></p>
+<h2 id="tt" style="margin-top:32px"></h2><div id="themes"></div>
+<div id="stats"></div><p class="mut" style="max-width:68ch">Cada acierto aleja el siguiente repaso: 1, 3, 7, 14 y 30 días. Un fallo lo devuelve a hoy. Una palabra cuenta como aprendida cuando la aciertas en tres repasos espaciados. El reparto por niveles es orientativo.</p>
+<p id="sync" class="mut" style="margin-top:8px"></p><div id="rz" style="margin-top:14px"><button class="alt" id="reset">Borrar mi progreso</button></div></section>
+<style>
+#play{max-width:640px;margin:auto}.top{display:flex;align-items:center;gap:14px;margin-bottom:18px}.top .bar{flex:1}
+#card{border:3px solid var(--line);border-radius:18px;padding:30px 22px;min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
+#card .w{font-size:clamp(30px,8vw,46px);font-weight:800;line-height:1.1;overflow-wrap:break-word;max-width:100%}#card .s{font-size:clamp(20px,5vw,26px);line-height:1.35}#card .t{font-size:22px;font-weight:600;color:var(--link)}
+.say{border:2px solid var(--line);padding:6px 16px;font-weight:600;font-size:15px}
+#acts{display:grid;gap:10px;margin-top:16px}.two{grid-template-columns:1fr 1fr}#acts .o{border:2px solid var(--line);padding:12px 16px;text-align:left;font-weight:600;font-size:18px}
+#acts .o.ok{background:#00673a;border-color:#00673a;color:#fff}#acts .o.no{background:#b3141a;border-color:#b3141a;color:#fff}#acts .go,#acts .alt{min-height:54px}
+input{width:100%;min-height:54px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 14px;font-size:20px}
+#fb{font-weight:600;margin-top:14px;min-height:26px}.bad{color:var(--red)}.good{color:var(--link)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;border-top:1px solid var(--line);padding:12px 0}.row b{font-size:19px}.row p{grid-column:1/-1}
+</style>
+<section id="play" hidden><div class="top"><button class="alt" id="quit">Salir</button><div class="bar"><i></i><i id="pb"></i></div><span id="pn" class="mut"></span></div><div id="card"></div><p id="fb" role="status"></p><div id="acts"></div></section>
+<section id="list" hidden><h2>Buscar palabras</h2><label class="mut" for="q" style="display:block;margin:10px 0 6px">En inglés o en español</label><input id="q" type="search" autocomplete="off" autocapitalize="none"><div id="filt" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0"></div><p id="cnt" class="mut"></p><div id="rows"></div><button class="alt" id="more" style="margin-top:12px">Ver más</button></section></main>
+<script>
+// palabra|traducción|ejemplo (el ejemplo contiene la palabra tal cual)
+const DATA = {
+A1: {
+"Familia y personas": `mother|madre|My mother is a teacher.
+father|padre|His father works in a bank.
+brother|hermano|I have one brother.
+sister|hermana|My sister is ten years old.
+son|hijo|Their son plays football.
+daughter|hija|Her daughter is very tall.
+husband|marido|Her husband cooks every day.
+wife|mujer, esposa|His wife is from Ireland.
+baby|bebé|The baby is sleeping.
+child|niño, niña|Every child gets a present.
+friend|amigo, amiga|Anna is my best friend.
+man|hombre|That man is my uncle.
+woman|mujer (adulta)|The woman in red is my boss.
+boy|chico|The boy has a new bike.
+girl|chica|The girl is reading a book.
+people|gente|There are many people in the park.
+name|nombre|What is your name?
+young|joven|She is too young to drive.
+old|viejo, mayor|My grandfather is very old.
+neighbour|vecino, vecina|Our neighbour has two dogs.`,
+"Casa": `house|casa|They live in a big house.
+flat|piso|My flat has two bedrooms.
+kitchen|cocina|We eat in the kitchen.
+bathroom|baño|The bathroom is upstairs.
+bedroom|dormitorio|My bedroom is very small.
+living room|salón|The TV is in the living room.
+garden|jardín|There is a tree in the garden.
+door|puerta|Please close the door.
+window|ventana|Open the window, it's hot.
+table|mesa|The keys are on the table.
+chair|silla|This chair is broken.
+bed|cama|The cat is on my bed.
+lamp|lámpara|Turn on the lamp, please.
+key|llave|I can't find my key.
+wall|pared|There is a picture on the wall.
+floor|suelo|The bag is on the floor.
+fridge|nevera|The milk is in the fridge.
+shower|ducha|I have a shower every morning.
+stairs|escaleras|She ran down the stairs.
+clean|limpiar; limpio|I clean my room on Saturdays.`,
+"Comida y bebida": `bread|pan|I want some bread and butter.
+water|agua|Can I have a glass of water?
+milk|leche|Do you take milk in your tea?
+egg|huevo|I eat an egg for breakfast.
+cheese|queso|This cheese is from France.
+meat|carne|She doesn't eat meat.
+fish|pescado; pez|We have fish on Fridays.
+chicken|pollo|I'd like chicken and chips.
+rice|arroz|He cooks rice very well.
+apple|manzana|An apple is a good snack.
+orange|naranja|She is eating an orange.
+vegetables|verduras|Eat your vegetables!
+potato|patata|I'd like a baked potato.
+sugar|azúcar|No sugar for me, thanks.
+salt|sal|This soup needs salt.
+breakfast|desayuno|What time is breakfast?
+lunch|comida (mediodía)|I have lunch at one o'clock.
+dinner|cena|We're having pasta for dinner.
+hungry|hambriento|I'm hungry. Let's eat!
+thirsty|sediento|Are you thirsty? Have some water.`,
+"Verbos básicos": `go|ir|I go to work by bus.
+come|venir|Can you come to my party?
+eat|comer|We eat at eight.
+drink|beber|Don't drink that milk.
+sleep|dormir|I sleep eight hours a night.
+read|leer|Children read this book at school.
+write|escribir|Please write your name here.
+speak|hablar (un idioma)|Do you speak English?
+listen|escuchar|I listen to music on the bus.
+see|ver|I can see the sea from here.
+want|querer (algo)|I want a new phone.
+like|gustar|I like this song.
+have|tener|They have three cats.
+give|dar|Give me your hand.
+take|tomar, llevar|Don't forget to take an umbrella.
+buy|comprar|I need to buy some shoes.
+open|abrir; abierto|The shops open at nine.
+close|cerrar|The banks close at two.
+live|vivir|We live in Madrid.
+work|trabajar; trabajo|My parents work in a hospital.`,
+"Ciudad y transporte": `street|calle|The bank is in this street.
+shop|tienda|The shop is closed today.
+school|colegio|The school is near my house.
+hospital|hospital|He is in hospital with a broken leg.
+station|estación|The train leaves from the station.
+bus|autobús|I'm waiting for the bus.
+train|tren|The train is late again.
+car|coche|His car is red.
+plane|avión|The plane lands at six.
+bike|bici|She goes to school by bike.
+ticket|billete, entrada|One ticket to London, please.
+bridge|puente|Walk across the bridge.
+park|parque|We run in the park.
+church|iglesia|There is an old church in the village.
+library|biblioteca|I borrow books from the library.
+left|izquierda|Turn left at the corner.
+right|derecha; correcto|The museum is on the right.
+near|cerca de|My office is near the station.
+far|lejos|Is the beach far from here?
+map|mapa|Look at the map.`,
+"Tiempo y rutina": `day|día|Today is a beautiful day.
+week|semana|See you next week.
+month|mes|February is the shortest month.
+year|año|This year I'm learning English.
+today|hoy|I'm very busy today.
+tomorrow|mañana (día siguiente)|It's my birthday tomorrow.
+yesterday|ayer|I saw her yesterday.
+morning|mañana (parte del día)|I drink coffee in the morning.
+afternoon|tarde|We have class in the afternoon.
+night|noche|It's cold at night.
+always|siempre|She is always happy.
+never|nunca|I never eat meat.
+sometimes|a veces|We sometimes go to the cinema.
+often|a menudo|How often do you exercise?
+early|temprano|I get up early.
+late|tarde (con retraso)|Sorry I'm late.
+now|ahora|What are you doing now?
+hour|hora|The film starts in an hour.
+clock|reloj (de pared)|The clock on the wall is wrong.
+summer|verano|We go to the beach in summer.`,
+"Ropa, cuerpo y adjetivos": `shirt|camisa|He is wearing a white shirt.
+trousers|pantalones|These trousers are too long.
+shoes|zapatos|My shoes are wet.
+coat|abrigo|Put on your coat, it's cold.
+dress|vestido|What a lovely dress!
+hat|sombrero, gorro|She's wearing a woollen hat.
+head|cabeza|My head hurts.
+hand|mano|Hold my hand.
+eye|ojo|I have something in my eye.
+mouth|boca|Open your mouth, please.
+leg|pierna|He broke his leg.
+foot|pie|My left foot hurts.
+big|grande|Elephants are big animals.
+small|pequeño|It's a small village.
+cheap|barato|This phone is cheap.
+expensive|caro|That restaurant is expensive.
+easy|fácil|The exam was easy.
+difficult|difícil|Chinese is a difficult language.
+happy|feliz|I'm happy to see you.
+tired|cansado|I'm tired. Good night!`},
+A2: {
+"Viajes": `journey|viaje, trayecto|The journey takes three hours.
+luggage|equipaje|You can leave your luggage here.
+passport|pasaporte|Don't forget your passport.
+flight|vuelo|Our flight is at noon.
+airport|aeropuerto|We took a taxi to the airport.
+abroad|en el extranjero|She wants to study abroad.
+arrive|llegar|What time do we arrive?
+leave|salir, dejar|We must leave now.
+book|reservar; libro|I'd like to book a room.
+guide|guía|The guide showed us the castle.
+trip|excursión, viaje|How was your trip to Rome?
+suitcase|maleta|My suitcase is too heavy.
+island|isla|They live on a small island.
+beach|playa|The beach was empty.
+mountain|montaña|We climbed the mountain.
+return|volver, regresar|They will return on Sunday.
+delay|retraso|There is a delay of one hour.
+platform|andén|The train leaves from platform four.
+sightseeing|turismo (visitar lugares)|We went sightseeing in Paris.
+crowded|abarrotado|The bus was very crowded.`,
+"Salud": `health|salud|Smoking is bad for your health.
+ill|enfermo|He is ill and can't come.
+headache|dolor de cabeza|I have a terrible headache.
+cough|tos; toser|That cough sounds bad.
+fever|fiebre|The child has a fever.
+cold|resfriado; frío|I've got a cold.
+medicine|medicina|Take this medicine twice a day.
+nurse|enfermero, enfermera|The nurse took my temperature.
+pain|dolor|I have a pain in my back.
+hurt|doler; hacer daño|Does your arm hurt?
+stomach|estómago|My stomach is full.
+throat|garganta|I have a sore throat.
+tooth|diente|The dentist checked my tooth.
+back|espalda|He sleeps on his back.
+rest|descansar; descanso|You need to rest.
+healthy|sano, saludable|Fruit is a healthy snack.
+accident|accidente|There was an accident on the road.
+appointment|cita (médico, etc.)|I have an appointment at ten.
+chemist|farmacia|Is there a chemist near here?
+better|mejor|I hope you feel better soon.`,
+"Trabajo y estudios": `job|empleo|She is looking for a job.
+boss|jefe, jefa|My boss is very friendly.
+office|oficina|The office is on the second floor.
+meeting|reunión|The meeting starts at nine.
+colleague|compañero de trabajo|A colleague helped me with the report.
+earn|ganar (dinero)|Doctors earn a lot of money.
+factory|fábrica|The factory makes cars.
+engineer|ingeniero, ingeniera|My cousin is an engineer.
+learn|aprender|I want to learn Italian.
+teach|enseñar|They teach maths at my school.
+exam|examen|The exam is on Monday.
+pass|aprobar; pasar|Did you pass the test?
+fail|suspender; fracasar|I don't want to fail this course.
+subject|asignatura; tema|History is my favourite subject.
+homework|deberes|Have you done your homework?
+mistake|error|I made a mistake.
+practise|practicar|You should practise every day.
+borrow|pedir prestado|Can I borrow your pen?
+lend|prestar|Could you lend me ten euros?
+busy|ocupado|I'm busy this afternoon.`,
+"Naturaleza y tiempo": `weather|tiempo (atmosférico)|The weather is awful today.
+rain|lluvia; llover|Take a coat, it's going to rain.
+snow|nieve; nevar|The roof is covered in snow.
+wind|viento|The wind is very strong.
+storm|tormenta|The storm lasted all night.
+cloud|nube|There isn't a cloud in the sky.
+fog|niebla|I can't see anything in this fog.
+sunny|soleado|It's a sunny morning.
+warm|cálido, templado|The water is warm.
+river|río|They swam in the river.
+lake|lago|The lake is frozen.
+forest|bosque|We got lost in the forest.
+field|campo|There are cows in the field.
+sky|cielo|The sky is blue.
+star|estrella|I can see a bright star.
+moon|luna|There is a full moon tonight.
+leaf|hoja (de árbol)|A yellow leaf fell on the grass.
+bird|pájaro|A bird is singing outside.
+sheep|oveja|The farmer has one black sheep.
+dangerous|peligroso|It's dangerous to swim here.`,
+"Compras y dinero": `price|precio|What is the price of this bag?
+cost|costar; coste|How much does it cost?
+pay|pagar|Can I pay by card?
+spend|gastar; pasar (tiempo)|I spend too much on clothes.
+save|ahorrar; salvar|I'm trying to save money.
+cash|dinero en efectivo|Do you have any cash?
+change|cambio; cambiar|Here is your change.
+bill|cuenta, factura|Could we have the bill, please?
+receipt|recibo, tique|Keep the receipt.
+size|talla, tamaño|What size are you?
+try on|probarse|Can I try on this jacket?
+sell|vender|Do you sell stamps?
+customer|cliente|The customer is waiting.
+free|gratis; libre|Entry is free on Sundays.
+wallet|cartera|I left my wallet at home.
+queue|cola, fila|There is a long queue at the till.
+market|mercado|We buy fruit at the market.
+discount|descuento|Students get a discount.
+sale|rebaja; venta|I bought it in the sale.
+heavy|pesado|This box is heavy.`,
+"Carácter y emociones": `friendly|simpático, amable|Our teacher is friendly.
+shy|tímido|He is shy with new people.
+funny|gracioso|That was a funny joke.
+kind|amable, bondadoso|It was kind of you to help.
+polite|educado|Be polite to your guests.
+rude|maleducado|It's rude to shout.
+lazy|perezoso|Don't be lazy, get up!
+clever|listo, inteligente|What a clever idea!
+quiet|callado, tranquilo|Please be quiet.
+angry|enfadado|Why are you angry with me?
+sad|triste|The ending was sad.
+bored|aburrido (estar)|I'm bored. Let's go out.
+worried|preocupado|She is worried about her exam.
+surprised|sorprendido|I was surprised by the news.
+afraid|asustado, con miedo|Are you afraid of spiders?
+excited|emocionado, ilusionado|We're excited about the holiday.
+smile|sonreír; sonrisa|She has a beautiful smile.
+laugh|reír|You always make me laugh.
+cry|llorar|Babies cry when they are hungry.
+lonely|solo (sentirse)|He felt lonely in the new city.`,
+"Verbos y conectores": `begin|empezar|Lessons begin at half past eight.
+finish|terminar|When do you finish work?
+forget|olvidar|I always forget her name.
+remember|recordar|I can't remember the address.
+lose|perder|Don't lose your ticket.
+find|encontrar|I can't find my glasses.
+bring|traer|Can you bring some drinks?
+carry|llevar, cargar|Let me carry that bag.
+choose|elegir|You can choose any colour.
+build|construir|They want to build a new school.
+break|romper; descanso|Be careful, don't break it.
+send|enviar|I'll send you an email.
+wear|llevar puesto|I wear glasses.
+grow|crecer; cultivar|Tomatoes grow well here.
+agree|estar de acuerdo|I agree with you.
+because|porque|I'm late because I missed the bus.
+although|aunque|We went out, although it was raining.
+while|mientras|I cook while he sets the table.
+until|hasta|Wait here until I come back.
+enough|suficiente|We don't have enough time.`},
+B1: {
+"Trabajo y carrera": `employee|empleado|Every employee has a locker.
+employer|empleador|My employer pays for the course.
+experience|experiencia|Do you have any experience in sales?
+skill|habilidad, destreza|Listening is an important skill.
+salary|salario|The salary is quite low.
+apply for|solicitar (un puesto)|I'm going to apply for that job.
+interview|entrevista|The interview went very well.
+retire|jubilarse|He wants to retire at sixty.
+career|carrera profesional|She had a long career in medicine.
+full-time|a tiempo completo|It's a full-time job.
+deadline|fecha límite|The deadline is on Friday.
+degree|título universitario; grado|She has a degree in physics.
+training|formación|New staff receive training.
+manage|gestionar; lograr|I manage a small team.
+unemployed|desempleado|He has been unemployed since May.
+hire|contratar; alquilar|They plan to hire two people.
+resign|dimitir|She decided to resign from her job.
+department|departamento|He works in the sales department.
+successful|exitoso|It's a successful company.
+responsible|responsable|Who is responsible for this mess?`,
+"Medio ambiente": `environment|medio ambiente; entorno|We must protect the environment.
+pollution|contaminación|Air pollution is a serious problem.
+climate|clima|The climate is changing fast.
+recycle|reciclar|We recycle glass and paper.
+waste|desperdiciar; residuos|Don't waste water.
+rubbish|basura|Put the rubbish in the bin.
+energy|energía|These bulbs use less energy.
+save energy|ahorrar energía|Turn off the lights to save energy.
+flood|inundación|The flood destroyed the bridge.
+drought|sequía|The drought killed the crops.
+earthquake|terremoto|The earthquake woke us up.
+wildlife|fauna salvaje|The park is full of wildlife.
+species|especie|This species is very rare.
+endangered|en peligro de extinción|The panda was an endangered animal.
+protect|proteger|Sunglasses protect your eyes.
+damage|daño; dañar|The storm caused a lot of damage.
+reduce|reducir|We need to reduce costs.
+fuel|combustible|The car has run out of fuel.
+crop|cultivo, cosecha|Rice is the main crop here.
+planet|planeta|Earth is our only planet.`,
+"Tecnología y medios": `device|dispositivo|Switch off your device, please.
+screen|pantalla|The screen is cracked.
+download|descargar|You can download the app for free.
+password|contraseña|Choose a strong password.
+software|programa informático|You need to update the software.
+keyboard|teclado|My keyboard has no Spanish letters.
+available|disponible|The book is available online.
+connection|conexión|The internet connection is slow.
+headline|titular|I only read the headline.
+journalist|periodista|The journalist asked a question.
+advertisement|anuncio|I saw an advertisement for the course.
+audience|público, audiencia|The audience clapped loudly.
+channel|canal|Which channel is the match on?
+broadcast|emitir, retransmitir|They will broadcast the concert live.
+review|reseña; repasar|I read a good review of the film.
+invent|inventar|Who helped invent the telephone?
+research|investigación|Her research is about sleep.
+improve|mejorar|I want to improve my English.
+develop|desarrollar|They develop video games.
+reliable|fiable|Is this information reliable?`,
+"Relaciones y personalidad": `relationship|relación|They have a good relationship.
+get on with|llevarse bien con|I get on with my cousins.
+argue|discutir|They argue about money.
+trust|confiar en; confianza|You can trust me.
+honest|honesto, sincero|Be honest with your doctor.
+patient|paciente|You need to be patient with children.
+confident|seguro de sí mismo|She feels confident before exams.
+generous|generoso|It was a generous gift.
+selfish|egoísta|Don't be selfish, share it.
+stubborn|terco|He is as stubborn as his father.
+sensible|sensato|Wear sensible shoes for the walk.
+sensitive|sensible|He is sensitive to criticism.
+cheerful|alegre|She is always cheerful in the morning.
+embarrassed|avergonzado|I felt embarrassed when I fell.
+disappointed|decepcionado|We were disappointed with the hotel.
+jealous|celoso|He is jealous of his brother.
+proud|orgulloso|I'm proud of you.
+ashamed|avergonzado (por algo malo)|He was ashamed of his lie.
+apologise|disculparse|You should apologise to her.
+support|apoyar; apoyo|My parents support my decision.`,
+"Salud y vida sana": `illness|enfermedad|He is recovering from a long illness.
+injury|lesión|The injury ended her season.
+treatment|tratamiento|The treatment lasts six weeks.
+prescription|receta (médica)|You need a prescription for this.
+symptom|síntoma|Fever is a common symptom.
+recover|recuperarse|It took him a month to recover.
+surgery|cirugía|She needs surgery on her knee.
+blood|sangre|There was blood on his shirt.
+breathe|respirar|Relax and breathe slowly.
+heart|corazón|My heart is beating fast.
+bone|hueso|The dog is chewing a bone.
+skin|piel|This cream is good for dry skin.
+diet|dieta|A balanced diet is important.
+avoid|evitar|Try to avoid fried food.
+give up|dejar, renunciar a|I want to give up smoking.
+weight|peso|The nurse checked my weight.
+faint|desmayarse|I faint when I see needles.
+allergic|alérgico|I'm allergic to nuts.
+bandage|venda|She put a bandage on my wrist.
+stressed|estresado|I feel stressed at work.`,
+"Sociedad": `government|gobierno|The government raised taxes.
+law|ley|It's against the law.
+crime|delito, crimen|Crime has fallen in the city.
+thief|ladrón|The thief stole my phone.
+steal|robar|Someone tried to steal my bike.
+arrest|detener|The police want to arrest him.
+election|elecciones|Who won the election?
+vote|votar; voto|You can vote at eighteen.
+citizen|ciudadano|She is a British citizen.
+rights|derechos|Workers have rights.
+freedom|libertad|Freedom of speech is important.
+war|guerra|The war ended in 1945.
+peace|paz|They signed a peace agreement.
+poverty|pobreza|Many families live in poverty.
+wealthy|adinerado|He comes from a wealthy family.
+charity|organización benéfica|She works for a charity.
+volunteer|voluntario|I'm a volunteer at the food bank.
+tax|impuesto|You pay tax on your income.
+population|población|The population is growing.
+custom|costumbre|It's a local custom.`,
+"Phrasal verbs": `look after|cuidar de|Can you look after my cat?
+look for|buscar|I have to look for my keys.
+look forward to|tener ganas de|I look forward to meeting you.
+find out|averiguar|I need to find out the truth.
+turn off|apagar|Please turn off the TV.
+turn up|aparecer; subir (volumen)|Can you turn up the volume?
+put off|aplazar|Don't put off your homework.
+set up|montar, crear|They want to set up a business.
+take off|despegar; quitarse|Please take off your shoes.
+take up|empezar (una afición)|I'd like to take up yoga.
+run out of|quedarse sin|We're going to run out of milk.
+carry on|continuar|Carry on, I'm listening.
+grow up|crecer, hacerse mayor|What do you want to be when you grow up?
+break down|averiarse|Old cars often break down.
+pick up|recoger|I'll pick up the kids at five.
+fill in|rellenar|Please fill in this form.
+throw away|tirar (a la basura)|Don't throw away that box.
+work out|hacer ejercicio; resolver|I work out twice a week.
+call off|cancelar|They had to call off the match.
+go on|suceder; seguir|The meeting may go on for hours.`,
+"Ideas y conectores": `however|sin embargo|It's small; however, it's comfortable.
+therefore|por lo tanto|He was ill and therefore stayed at home.
+unless|a menos que|I won't go unless you come too.
+despite|a pesar de|We had fun despite the rain.
+instead of|en lugar de|I had tea instead of coffee.
+actually|en realidad|Actually, I don't like football.
+eventually|finalmente, al final|Eventually, we found the hotel.
+probably|probablemente|It will probably rain.
+advantage|ventaja|Speaking English is an advantage.
+opinion|opinión|In my opinion, it's too long.
+reason|razón, motivo|What is the reason for the delay?
+purpose|propósito|The purpose of the visit is business.
+suggest|sugerir|I suggest going by train.
+refuse|negarse, rechazar|I refuse to pay for this.
+allow|permitir|They don't allow dogs here.
+realise|darse cuenta|I didn't realise it was so late.
+expect|esperar (prever)|I expect to finish by six.
+achieve|lograr|You can achieve your goals.
+decision|decisión|It was a hard decision.
+depend on|depender de|Prices depend on the season.`}};
+</script>
+<script>
+{
+const $=i=>document.getElementById(i), LV=["A1","A2","B1"], NAME={A1:"Principiante",A2:"Básico",B1:"Intermedio"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const W=LV.flatMap(l=>Object.entries(DATA[l]).flatMap(([t,s])=>s.split("\n").map(r=>{const [en,es,ex]=r.split("|");return{en,es,ex,l,t}})));
+const BY=Object.fromEntries(W.map(w=>[w.en,w]));
+const GAP=[0,1,3,7,14,30], KEY="vocab-en-b1";
+const MODES={mix:["Mixto","Empieza con tarjetas y pasa a test y escritura según vas dominando cada palabra."],card:["Tarjetas","Piensa la traducción, dale la vuelta y di si la sabías."],pick:["Test","Elige la traducción correcta entre cuatro."],gap:["Huecos","Completa la frase con la palabra que falta."],write:["Escribir","Escribe la palabra en inglés."]};
+const day=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* progreso: w = {palabra:[caja, día de repaso, hora]}, d = {día: respuestas}, r = último borrado */
+let S={w:{},d:{},r:0,level:"A1",mode:"mix"};
+const merge=(a,b)=>{const r=Math.max(a.r||0,b.r||0),w={},d={...b.d};
+  for(const o of[b.w,a.w])for(const k in o)if(o[k][2]>r&&(!w[k]||o[k][2]>=w[k][2]))w[k]=o[k];
+  for(const k in a.d)d[k]=Math.max(a.d[k],d[k]||0);return{...a,w,d,r}};
+let hadLocal=false;
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.w){S={...S,...x};hadLocal=true}}catch{}
+let ref=null,timer,busy=false,again=false;
+async function push(){
+  if(!ref)return; if(busy){again=true;return} busy=true;
+  try{const s=await ref.get();if(s.exists&&s.data().json)S=merge(S,JSON.parse(s.data().json));
+    else if(s.metadata?.fromCache)throw 0;
+    await ref.set({json:JSON.stringify(S)});$("sync").textContent="Progreso guardado en tu cuenta."}
+  catch{$("sync").textContent="No se ha podido sincronizar. Tu progreso sigue guardado en este dispositivo."}
+  busy=false;if(again){again=false;push()}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}clearTimeout(timer);timer=setTimeout(push,1500)}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&timer){clearTimeout(timer);push()}});
+
+/* audio */
+let tts=null;const canSay=()=>tts||("speechSynthesis"in self);
+function say(t){if(tts)return tts.speak(t,{language:"en",rate:.9}).catch(()=>{});
+  if("speechSynthesis"in self){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;speechSynthesis.speak(u)}}
+const sayBtn=t=>canSay()?`<button class="say" data-say="${esc(t)}">Escuchar</button>`:"";
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say(b.dataset.say)});
+
+/* inicio */
+let view="home",Q=null;
+const box=w=>S.w[w.en]?.[0]??-1, due=()=>W.filter(w=>S.w[w.en]&&S.w[w.en][1]<=day());
+const learned=a=>a.filter(w=>box(w)>=3).length;
+function streak(){let n=0,d=day();if(!S.d[d])d--;while(S.d[d]){n++;d--}return n}
+function sign(){
+  const pos={A1:[14,62],A2:[262,62],B1:[138,14]};
+  $("sign").innerHTML=`<rect x="2" y="2" width="396" height="246" rx="16" fill="#00512e" stroke="#fff" stroke-width="4"/>
+  <g fill="none" stroke="#fff" stroke-linecap="butt"><path d="M200 240V196M200 124V92" stroke-width="16"/><path d="M168 150L112 136M232 150L288 136" stroke-width="12"/><circle cx="200" cy="160" r="34" stroke-width="13"/></g>`+
+  LV.map(l=>{const [x,y]=pos[l],a=W.filter(w=>w.l==l),on=S.level==l;
+  return`<g role="button" tabindex="0" data-l="${l}" aria-pressed="${on}" aria-label="${l} ${NAME[l]}, ${learned(a)} de ${a.length} aprendidas"><rect x="${x}" y="${y}" width="124" height="76" rx="8" fill="${on?"#ffd21f":"#00512e"}" stroke="${on?"#ffd21f":"#fff"}" stroke-width="2"/><g text-anchor="middle" font-family="Overpass,sans-serif" fill="${on?"#14201a":"#fff"}"><text x="${x+62}" y="${y+35}" font-size="32" font-weight="800" ${on?"":'fill="#ffd21f"'}>${l}</text><text x="${x+62}" y="${y+53}" font-size="15" font-weight="600">${NAME[l]}</text><text x="${x+62}" y="${y+69}" font-size="13">${learned(a)} de ${a.length}</text></g></g>`}).join("");
+}
+function home(){
+  sign();const n=due().length;
+  $("today").textContent=n?`Tienes ${n} ${n==1?"palabra":"palabras"} para repasar hoy, más algunas nuevas de ${S.level}.`:`Hoy toca aprender palabras nuevas de ${S.level}. Unos 5 minutos.`;
+  $("modes").innerHTML=Object.entries(MODES).map(([k,m])=>`<button data-m="${k}" aria-pressed="${S.mode==k}">${m[0]}</button>`).join("");
+  $("mdesc").textContent=MODES[S.mode][1];$("tt").textContent=`Temas de ${S.level}`;
+  $("themes").innerHTML=Object.keys(DATA[S.level]).map(t=>{const a=W.filter(w=>w.l==S.level&&w.t==t),s=a.filter(w=>box(w)>=0).length,k=learned(a);
+   return`<button data-t="${esc(t)}"><b>${esc(t)}</b><span class="mut">${s} de ${a.length} vistas</span><span class="bar"><i style="width:${s/a.length*100}%"></i><i style="width:${k/a.length*100}%"></i></span></button>`}).join("");
+  const st=streak();
+  $("stats").innerHTML=[[learned(W),`aprendidas de ${W.length}`],[n,"para repasar hoy"],[st,st==1?"día seguido":"días seguidos"]].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join("");
+}
+function show(v){view=v;for(const k of["home","play","list"])$(k).hidden=k!=v;$("hero").hidden=v!="home";
+  for(const k of["home","list"])v==k?$("n-"+k).setAttribute("aria-current","page"):$("n-"+k).removeAttribute("aria-current");
+  if(v=="home")home();if(v=="list")list();scrollTo(0,0)}
+document.querySelector("nav").onclick=e=>{const v=e.target.dataset.v;if(v)show(v)};
+const setL=e=>{const g=e.target.closest("[data-l]");if(!g)return;S.level=g.dataset.l;save();home();return g.dataset.l};
+$("sign").onclick=setL;$("sign").onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();const l=setL(e);if(l)$("sign").querySelector(`[data-l=${l}]`).focus()}};
+$("modes").onclick=e=>{const m=e.target.dataset.m;if(m){S.mode=m;save();home();$("modes").querySelector(`[data-m=${m}]`).focus()}};
+$("themes").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;const a=W.filter(w=>w.l==S.level&&w.t==b.dataset.t),r=w=>box(w)<0?1:S.w[w.en][1]<=day()?0:2;begin(shuf(a).sort((x,y)=>r(x)-r(y)).slice(0,10))};
+$("start").onclick=()=>{const d=shuf(due()).slice(0,12),fresh=W.filter(w=>w.l==S.level&&box(w)<0).slice(0,Math.max(3,10-d.length));let a=[...d,...fresh];
+  if(!a.length)a=shuf(W.filter(w=>w.l==S.level)).slice(0,10);begin(a)};
+$("rz").onclick=e=>{if(e.target.id=="reset")$("rz").innerHTML='<p style="margin-bottom:8px">Se borrarán todas tus palabras vistas y tu racha. No se puede deshacer.</p><button class="alt" id="ry">Sí, borrar</button> <button class="alt" id="rn">Cancelar</button>';
+  else if(e.target.id=="ry"||e.target.id=="rn"){if(e.target.id=="ry"){S.w={};for(const k in S.d)S.d[k]=0;S.r=Date.now();S.d={};save()}$("rz").innerHTML='<button class="alt" id="reset">Borrar mi progreso</button>';home()}};
+
+/* sesión */
+const hole=w=>{const re=new RegExp("(^|[^\\w])("+w.en.replace(/[-]/g,"\\$&")+")(?![\\w])","i");return esc(w.ex).replace(re,"$1_____")};
+function kind(w,i){if(S.mode!="mix")return S.mode;const b=box(w);return b<0?"card":b<2?(i%2?"gap":"pick"):b<3?"gap":"write"}
+function begin(a){if(!a.length)return;Q={it:a.map((w,i)=>make(w,i)),i:0,n:a.length,ok:0,bad:[]};show("play");draw()}
+function make(w,i,re){const k=kind(w,i),q={en:w.en,k,re:!!re,rev:i%2==1};
+  if(k=="pick"||k=="gap"){const pool=[...shuf(W.filter(x=>x.t==w.t&&x.l==w.l)),...shuf(W.filter(x=>x.l==w.l))],o=[w];for(const x of pool)if(o.length<4&&!o.some(y=>y.en==x.en||y.es==x.es))o.push(x);q.o=shuf(o).map(x=>x.en)}return q}
+function draw(){
+  if(Q.i>=Q.it.length)return end();
+  const q=Q.it[Q.i],w=BY[q.en],c=$("card"),a=$("acts");$("pb").style.width=Q.i/Q.it.length*100+"%";$("pn").textContent=`${Q.i+1} de ${Q.it.length}`;$("fb").textContent="";a.className="";
+  if(q.k=="card"){c.innerHTML=`<p class="w" lang="en">${esc(w.en)}</p>${sayBtn(w.en)}`+(q.f?`<p class="t">${esc(w.es)}</p><p lang="en">${esc(w.ex)}</p>`:"");
+    if(q.f)a.className="two";a.innerHTML=q.f?'<button class="alt" data-k="0">No la sabía</button><button class="go" data-k="1">La sabía</button>':'<button class="go" data-f="1">Ver traducción</button>';return}
+  if(q.k=="write"){c.innerHTML=`<p class="w">${esc(w.es)}</p><p class="s" lang="en">${hole(w)}</p><p class="mut">Empieza por «${esc(w.en[0])}»</p>`;
+    if(q.a==null){a.innerHTML='<form id="wf" style="display:grid;gap:10px"><input id="ans" aria-label="Palabra en inglés" placeholder="En inglés" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="go">Comprobar</button><button type="button" class="alt" id="idk">No lo sé</button></form>';$("ans").focus();return}}
+  else{const g=q.k=="gap";c.innerHTML=g?`<p class="s" lang="en">${hole(w)}</p>`:`<p class="w">${esc(q.rev?w.es:w.en)}</p>${q.rev?"":sayBtn(w.en)}`;
+    a.innerHTML=q.o.map(o=>`<button class="o ${q.a==null?"":o==w.en?"ok":o==q.a?"no":""}" data-o="${esc(o)}" ${q.a==null?"":"disabled"}>${esc(g||q.rev?o:BY[o].es)}</button>`).join("")}
+  if(q.a!=null){const f=$("fb");f.className=q.r?"good":"bad";f.textContent=q.r?"¡Correcto!":q.k=="write"&&q.a?`No es «${q.a}».`:"La respuesta era otra.";
+    c.innerHTML=`<p class="w" lang="en">${esc(w.en)}</p>${sayBtn(w.en)}<p class="t">${esc(w.es)}</p><p lang="en">${esc(w.ex)}</p>`;
+    if(q.k=="write")a.innerHTML="";a.insertAdjacentHTML("beforeend",'<button class="go" id="next">Siguiente</button>');$("next").focus({preventScroll:true});$("next").scrollIntoView({block:"nearest"})}
+}
+function grade(r){const q=Q.it[Q.i],w=BY[q.en],p=S.w[q.en],t=day();
+  if(!q.re){r?Q.ok++:Q.bad.push(q.en);
+    let b=p?p[0]:0,d=p?p[1]:t;
+    if(!r){b=0;d=t}else if(!p||d<=t){b=Math.min(5,b+1);d=t+GAP[b]}
+    S.w[q.en]=[b,d,Date.now()]}
+  if(!r&&!q.re)Q.it.push(make(w,Q.it.length,true));
+  S.d[t]=(S.d[t]||0)+1;save()}
+const norm=s=>s.toLowerCase().trim().replace(/[’`]/g,"'").replace(/-/g," ").replace(/\s+/g," ").replace(/^(to|the|an?) /,"");
+function answer(a,r){const q=Q.it[Q.i];if(q.a!=null)return;q.a=a;q.r=r;grade(r);draw()}
+$("acts").onclick=e=>{const b=e.target.closest("button");if(!b||!Q)return;const q=Q.it[Q.i];
+  if(b.dataset.f){q.f=1;draw()}else if(b.dataset.k){grade(b.dataset.k=="1");Q.i++;draw()}
+  else if(b.dataset.o)answer(b.dataset.o,b.dataset.o==q.en);else if(b.id=="idk")answer("",false);
+  else if(b.id=="next"){Q.i++;draw()}else if(b.id=="again")begin(Q.bad.map(x=>BY[x]));else if(b.id=="done"){Q=null;show("home")}};
+$("acts").onsubmit=e=>{e.preventDefault();const v=$("ans").value;if(v.trim())answer(v.trim(),norm(v)==norm(Q.it[Q.i].en))};
+document.addEventListener("keydown",e=>{if(view!="play"||!Q||e.target.tagName=="INPUT")return;const b=$("acts").querySelectorAll(".o:not(:disabled)")[e.key-1];if(b)b.click()});
+$("quit").onclick=()=>{Q=null;show("home")};
+function end(){$("pb").style.width="100%";$("pn").textContent="";$("fb").textContent="";
+  $("card").innerHTML=`<p class="w">${Q.ok} de ${Q.n}</p><p>${Q.bad.length?"Estas vuelven a tu repaso de hoy:":"Todo a la primera."}</p>`+Q.bad.map(x=>`<p><b lang="en">${esc(x)}</b>: ${esc(BY[x].es)}</p>`).join("");
+  $("acts").className="";$("acts").innerHTML=(Q.bad.length?'<button class="go" id="again">Repasar los fallos</button>':"")+'<button class="alt" id="done">Volver al inicio</button>'}
+
+/* lista */
+let lim=40,fl="Todos";const plain=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function list(){const s=plain($("q").value.trim()),a=W.filter(w=>(fl=="Todos"||w.l==fl)&&(!s||plain(w.en+" "+w.es).includes(s)));
+  $("filt").innerHTML=["Todos",...LV].map(l=>`<button data-x="${l}" aria-pressed="${fl==l}">${l}</button>`).join("");
+  $("cnt").textContent=a.length?`${a.length} ${a.length==1?"palabra":"palabras"}`:"No hay ninguna palabra que coincida. Prueba con otra forma o quita el filtro de nivel.";
+  $("rows").innerHTML=a.slice(0,lim).map(w=>`<div class="row"><div><b lang="en">${esc(w.en)}</b> <span class="mut">${w.l}${box(w)>=3?", aprendida":box(w)>=0?", en repaso":""}</span><br>${esc(w.es)}</div>${sayBtn(w.en)}<p class="mut" lang="en">${esc(w.ex)}</p></div>`).join("");
+  $("more").hidden=a.length<=lim}
+$("q").oninput=()=>{lim=40;list()};$("more").onclick=()=>{lim+=60;list()};
+$("filt").onclick=e=>{const x=e.target.dataset.x;if(x){fl=x;lim=40;list();$("filt").querySelector(`[data-x=${x}]`).focus()}};
+
+/* arranque */
+const hot=self.claude?.hot;
+function start(d){if(d?.view){Q=d.Q;fl=d.fl||fl;$("q").value=d.q||"";show(d.view=="play"&&!Q?"home":d.view);if(view=="play")draw()}else show("home")}
+hot?.snapshot?.(()=>({view,Q,fl,q:$("q").value}));
+hot?.ready?hot.ready(start):start(hot?.data);
+if(self.claude?.use){
+  claude.use("tts").then(t=>{if(t){tts=t;if(view=="list")list();else if(view=="play"&&Q&&Q.i<Q.it.length&&Q.it[Q.i].k!="write")draw()}}).catch(()=>{});
+  Promise.all([claude.use("db"),claude.use("user")]).then(async([db,u])=>{if(!db||!u)return;const id=await u.id();if(!id)return;ref=db.doc("data/users/"+id+"/progress");
+    const s=await ref.get();if(s.exists&&s.data().json){const o=JSON.parse(s.data().json);S=merge(S,o);if(!hadLocal){S.level=o.level;S.mode=o.mode}
+    try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}$("sync").textContent="Progreso guardado en tu cuenta.";if(view=="home")home()}
+  }).catch(()=>{});
+}
+}
+</script>
+</body></html>
