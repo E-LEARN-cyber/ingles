@@ -62,6 +62,12 @@ const APPS = [
     archivo: "gramatica-ingles.html",
     color: "#1f3da8",
   },
+  {
+    nombre: "Tiempos para Aptis",
+    descripcion: "Tiempos verbales de A1 a B2, con simulacro de 25 preguntas.",
+    archivo: "tiempos-aptis.html",
+    color: "#b8340b",
+  },
 ];
 /* ====== FIN DE LA LISTA ====== */
 
@@ -69,8 +75,10 @@ const APPS = [
 const leer = k => { try { return JSON.parse(localStorage.getItem(k)) } catch { return null } };
 const PROGRESO = {
   "vocabulario-ingles.html": () => { const s = leer("vocab-en-b1"), n = s?.w && Object.keys(s.w).length; return n ? `${n} ${n == 1 ? "palabra vista" : "palabras vistas"}` : "" },
-  "gramatica-ingles.html": () => { const s = leer("gram-en-b1"), n = s?.log?.length; return n ? `${n} ${n == 1 ? "respuesta" : "respuestas"}, ${Math.round(s.log.filter(e => e[2]).length / n * 100)} % de aciertos` : "" },
+  "gramatica-ingles.html": () => aciertos("gram-en-b1"),
+  "tiempos-aptis.html": () => aciertos("aptis-tiempos"),
 };
+function aciertos(clave) { const s = leer(clave), n = s?.log?.length; return n ? `${n} ${n == 1 ? "respuesta" : "respuestas"}, ${Math.round(s.log.filter(e => e[2]).length / n * 100)} % de aciertos` : "" }
 const caja = document.getElementById("apps");
 const poner = (padre, tipo, texto) => { const e = document.createElement(tipo); e.textContent = texto; padre.append(e); return e };
 function pintar() {
