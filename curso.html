@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curso completo de inglés</title>
+<meta name="description" content="Curso de gramática inglesa de A1 a B2, tema a tema, con explicaciones en español y ejercicios.">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Curso">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#13151a);--ink:light-dark(#15181f,#f2f3f7);--soft:light-dark(#f2f3f6,#22252d);--mut:light-dark(#585e6c,#abb1c0);--line:light-dark(#c3c8d3,#444a58);--road:light-dark(#2b2f38,#3a3f4b);--ok:light-dark(#00673a,#6fd3a1);--red:light-dark(#b01425,#ff8b94);--yel:#ffd21f}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.1;font-weight:800;text-wrap:balance}h2{font-size:28px}h3{font-size:23px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;min-height:46px;border:0;background:none;border-radius:8px}:focus-visible{outline:3px solid #15181f;outline-offset:2px;box-shadow:0 0 0 5px var(--yel)}
+.in{max-width:900px;margin:auto;padding-inline:max(4vw,16px)}[hidden]{display:none!important}.mut{color:var(--mut);font-size:15px}
+.go{background:var(--ink);color:var(--bg);font-weight:800;padding:12px 22px}.alt{border:2px solid var(--line);font-weight:600;padding:8px 18px}
+header{background:var(--yel);color:#15181f}.nav{display:flex;justify-content:space-between;gap:10px;padding-block:8px}.nav a{color:inherit;font-weight:600;padding:10px 0;min-height:44px}
+.hd{padding-block:12px 28px}.hd h1{font-size:clamp(34px,7vw,56px)}.hd p{max-width:56ch;margin-top:10px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tabs a{background:#f0b400;color:#15181f;text-decoration:none;font-weight:800;text-align:center;padding:14px 8px;border-radius:10px 10px 0 0}.tabs a[aria-current]{background:var(--bg);color:var(--ink)}
+main{padding-block:30px 64px}
+.mod{margin-bottom:40px}.stops{list-style:none;margin:16px 0 0;padding:0;position:relative}.stops::before{content:"";position:absolute;left:0;top:0;bottom:0;width:34px;background:var(--road);border-radius:17px}.stops::after{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:4px;background:repeating-linear-gradient(#fff 0 14px,transparent 14px 28px)}
+.stops li{padding:7px 0 7px 52px;position:relative}.stops a,.stops .off{display:block;padding:10px 14px;border-radius:8px}.stops a{color:inherit;text-decoration:none;border:2px solid var(--ink)}.stops a:hover b{text-decoration:underline}.stops a::before{content:"";position:absolute;z-index:1;left:6px;top:24px;width:22px;height:22px;border-radius:50%;background:var(--yel);border:3px solid #15181f}.stops .off{color:var(--mut);padding-block:2px}.stops b{font-size:20px}.stops span{display:block}
+.sec{padding-bottom:30px;margin-bottom:30px;border-bottom:2px solid var(--line)}.sec>p{margin:8px 0 14px;max-width:66ch}
+table{border-collapse:collapse;width:100%;max-width:620px;margin:0 0 16px}th{text-align:left;font-size:15px;color:var(--mut);font-weight:600}td,th{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}td:last-child{font-weight:600}
+.ej{background:var(--soft);border-radius:10px;padding:4px 16px}.ej div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:10px 0}.ej div+div{border-top:1px solid var(--line)}.ej b{font-size:19px}.ej span{grid-column:1}.ej button{grid-column:2;grid-row:1/3;border:2px solid var(--line);padding:6px 14px;font-weight:600;font-size:15px;background:var(--bg)}
+.nota{margin-top:14px!important;font-weight:600}
+.sets{display:grid;gap:12px;margin-top:16px}.sets button{border:2px solid var(--line);text-align:left;padding:15px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.sets b{font-size:19px}.sets button:hover b{text-decoration:underline}
+.bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--soft);overflow:hidden;flex:1}.bar i{display:block;height:100%;background:var(--ok)}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+#card{border-block:4px solid var(--ink);padding:26px 2px;font-size:clamp(21px,5vw,27px);line-height:1.45;overflow-wrap:break-word}.gap{display:inline-block;min-width:3em;border-bottom:3px solid var(--ink);line-height:1.1}del{color:var(--red);text-decoration-thickness:3px}.f{color:var(--ok);font-weight:800}
+#acts{display:grid;gap:10px;margin-top:16px}#acts .o{border:2px solid var(--line);padding:11px 16px;text-align:left;font-weight:600;font-size:19px}#fb{margin-top:14px}#fb b.r{display:block;font-size:19px}
+input{width:100%;min-height:54px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 14px;font-size:20px}
+.tk{display:flex;flex-wrap:wrap;gap:8px;min-height:54px}.tk button{border:2px solid var(--line);padding:8px 14px;font-weight:600;font-size:19px;background:var(--bg)}.ans{border-bottom:3px solid var(--ink);padding-bottom:8px}
+#card.dl{font-size:18px;line-height:2.5}#card.dl p{margin-bottom:8px}select{min-height:44px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:4px 8px;font-size:17px;font-weight:600;max-width:100%}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="in"><div class="nav"><a id="up" href="#" hidden>Todos los temas</a><a href="./index.html">Menú</a></div><div class="hd"><h1 id="ti"></h1><p id="de"></p></div><nav class="tabs" id="tabs" aria-label="Partes del tema" hidden></nav></div></header>
+<main class="in" id="m"></main>
+<script>
+const TEMAS={};
+TEMAS.be={
+resumen:"El verbo ser y estar: el más usado del inglés y la base de muchos tiempos verbales.",
+exp:[
+{h:"Un verbo, dos significados",p:"En español distinguimos entre ser y estar. En inglés los dos son to be, y el contexto aclara cuál es.",
+ t:[["Equivale a","Se usa para"],["ser","Identidad, profesión, origen, carácter"],["estar","Lugar y estados que pueden cambiar"]],
+ ej:[["He is a waiter.","Es camarero. (ser)"],["He is in the kitchen.","Está en la cocina. (estar)"],["He is busy.","Está ocupado. (estar)"]],n:"Truco: no intentes elegir entre dos verbos. Elige solo entre am, is y are."},
+{h:"Forma afirmativa",p:"Solo hay tres formas: am, is y are. Al hablar se usa casi siempre la contracción.",
+ t:[["Persona","Forma","Contracción"],["I","am","I'm"],["he, she, it","is","he's, she's, it's"],["you, we, they","are","you're, we're, they're"]],
+ ej:[["She's my sister.","Es mi hermana."],["They're from Ireland.","Son de Irlanda."]],n:"You sirve para tú, vosotros y usted, y siempre va con are, aunque hables con una sola persona."},
+{h:"Forma negativa",p:"Se añade not detrás del verbo. No hace falta ningún otro verbo: nada de don't ni doesn't.",
+ t:[["Completa","Contracción"],["I am not","I'm not"],["he is not","he isn't / he's not"],["we are not","we aren't / we're not"]],
+ ej:[["I'm not tired.","No estoy cansado."],["The shop isn't open.","La tienda no está abierta."]],n:"Con I solo existe I'm not. La forma amn't no se usa en el inglés estándar."},
+{h:"Preguntas",p:"El verbo pasa delante de la persona. Si hay una palabra interrogativa (what, where, who, how), va la primera.",
+ t:[["Afirmación","Pregunta"],["You are ready.","Are you ready?"],["He is a doctor.","Is he a doctor?"],["They are here.","Where are they?"]],
+ ej:[["Is your brother at work?","¿Está tu hermano en el trabajo?"],["How old are you?","¿Cuántos años tienes?"]]},
+{h:"Respuestas cortas",p:"Contestar solo yes o no suena seco. Lo normal es repetir la persona y el verbo.",
+ ej:[["Are you Spanish? Yes, I am.","¿Eres español? Sí."],["Is it expensive? No, it isn't.","¿Es caro? No."]],n:"En la respuesta afirmativa no se contrae: Yes, I am, nunca Yes, I'm."},
+{h:"Cuando el español usa «tener» o «hacer»",p:"Estas expresiones llevan be en inglés. Es donde más se falla.",
+ t:[["En español","En inglés"],["Tengo 20 años","I'm twenty"],["Tengo hambre / sed","I'm hungry / thirsty"],["Tengo frío / calor","I'm cold / hot"],["Tengo miedo / sueño","I'm scared / sleepy"],["Tienes razón","You're right"],["Hace frío / calor","It's cold / hot"]],
+ ej:[["My son is five.","Mi hijo tiene cinco años."],["It's very hot today.","Hoy hace mucho calor."]]},
+{h:"Profesiones, horas y tiempo",p:"Las profesiones llevan a o an. Para la hora, el tiempo y las distancias se usa it, que en español no se traduce.",
+ ej:[["He's an engineer.","Es ingeniero."],["It's ten o'clock.","Son las diez."],["It's sunny.","Hace sol."]]},
+{h:"Errores típicos",p:"Compara lo que se suele decir con lo correcto.",
+ t:[["Incorrecto","Correcto"],["I have 30 years.","I'm 30."],["Is very easy.","It's very easy."],["She is nurse.","She is a nurse."],["The people is nice.","The people are nice."],["You are ready? ","Are you ready?"]],n:"En inglés la frase necesita sujeto: Is raining está mal, falta it. Y people es plural."}
+],
+ejer:[
+{k:"pick",t:"¿Ser o estar?",x:`We are in the garden. {estar}|ser|Indica un lugar.
+My uncle is a taxi driver. {ser}|estar|Indica una profesión.
+The soup is cold. {estar}|ser|Es un estado que puede cambiar.
+They are Italian. {ser}|estar|Indica el origen.
+Your phone is on the table. {estar}|ser|Indica un lugar.
+Lucy is very clever. {ser}|estar|Describe cómo es.
+The baby is asleep. {estar}|ser|Es un estado del momento.
+This is my wife. {ser}|estar|Identifica a una persona.`},
+{k:"pick",t:"Elige la forma correcta",x:`I {am} a nurse.|is/are|Con I siempre es am.
+My parents {are} on holiday.|is/am|My parents = they: are.
+The weather {is} terrible today.|are/am|The weather = it: is.
+You {are} my best friend.|is/am|You siempre lleva are.
+Anna and I {are} in the same class.|am/is|Anna and I = we: are.
+My flat {is} very small.|are/am|My flat = it: is.
+The people in this town {are} friendly.|is/am|People es plural: are.
+{Is} your sister a teacher?|Are/Does|Your sister = she. Con be no se usa does.
+{Are} these your keys?|Is/Do|Keys es plural: are.
+We {aren't} ready.|don't be/isn't|We: are not o aren't.
+I {am not} hungry.|have not/amn't|Tener hambre es be hungry, y amn't no se usa.
+My grandfather {is} eighty years old.|has/are|La edad va con be.`},
+{k:"write",t:"Completa con am, is o are",x:`London {is} a big city.|be|London = it: is.
+They {are} from Portugal.|be|They: are.
+I {am} very tired today.|be|I: am.
+The children {are} at school.|be|Children es plural: are.
+This coffee {is} cold.|be|This coffee = it: is.
+You and Tom {are} late.|be|You and Tom = vosotros: are.
+It {is not} my car. It's my boss's car.|be, negativo|It: is not o isn't.
+We {are not} doctors. We're nurses.|be, negativo|We: are not o aren't.
+How old {is} your brother?|be|Your brother = he: is.
+Where {are} my glasses?|be|Glasses (gafas) es plural: are.
+What time {is} it?|be|It: is.
+Why {are} you angry?|be|You: are.`},
+{k:"order",t:"Ordena las palabras",x:`Where are you from?|¿De dónde eres?
+My brother is not at work.|Mi hermano no está en el trabajo.
+Is your mother a doctor?|¿Tu madre es médica?
+They are not very happy.|No están muy contentos.
+How old is your daughter?|¿Cuántos años tiene tu hija?
+It is very cold in this room.|Hace mucho frío en esta habitación.
+Are you ready for the exam?|¿Estás listo para el examen?
+I am interested in history.|Me interesa la historia.`},
+{k:"fix",t:"Corrige el error",x:`I have twenty-five years.|I am twenty-five;I am twenty-five years old;I am 25;I am 25 years old|La edad va con be, y years sin old no se dice.
+Is very interesting.|It is very interesting|Falta el sujeto: it.
+She is nurse.|She is a nurse|Las profesiones llevan a o an.
+You are Spanish?|Are you Spanish|En la pregunta, el verbo va delante.
+My friends is in the park.|My friends are in the park|Friends es plural: are.
+He don't is at home.|He is not at home|Be se niega solo con not.
+I have cold.|I am cold|Tener frío es be cold.
+The people is very nice here.|The people are very nice here;people are very nice here|People es plural: are.`},
+{k:"tr",t:"Traduce al inglés",x:`Soy estudiante.|I am a student|Las profesiones y ocupaciones llevan a.
+Tengo hambre.|I am hungry|Tener hambre: be hungry.
+¿Dónde está el baño?|Where is the bathroom;where is the toilet;where is the restroom;where are the toilets;where is the loo|Where + is + sujeto.
+No estamos cansados.|We are not tired|We are not o we aren't.
+¿Es caro?|Is it expensive|No olvides it.
+Mi hermana tiene diez años.|My sister is ten;my sister is ten years old;my sister is 10;my sister is 10 years old|La edad va con be.
+Hoy hace calor.|It is hot today;today it is hot;it is warm today;today it is warm|El tiempo va con it is.
+Tienes razón.|You are right|Tener razón: be right.
+Son las tres.|It is three o'clock;it is three;it is 3;it is 3 o'clock|La hora va con it is, en singular.
+Ellos no son de Madrid.|They are not from Madrid|They are not o they aren't.`},
+{k:"text",t:"Completa el diálogo",d:"El primer día de Marta en una clase de inglés.",x:`Tom: Hello! {Are you/You are/Do you be} new here?
+Marta: Yes, {I am/I'm/I be}. My name {is/are/am} Marta.
+Tom: Nice to meet you. Where {are you/you are/is you} from?
+Marta: {I'm/I/Am} from Seville, but my parents {are/is/am} from Granada.
+Tom: Are you {a student/student/an student}?
+Marta: No, {I'm not/I amn't/I don't}. I'm a nurse. And this is my friend Lucía. {She's/Is/She} an engineer.
+Tom: Great! {Is it/It is/Does it} your first English class?
+Marta: Yes, {it is/it's/is}. We {are/have/is} a bit nervous!`,why:"Repasa las respuestas cortas (Yes, I am, sin contraer), el sujeto obligatorio y a o an delante de las profesiones."}
+]};
+TEMAS.pspc={
+resumen:"Lo que haces siempre frente a lo que estás haciendo ahora. Aprende a formar los dos presentes y a elegir entre ellos.",
+exp:[
+{h:"La idea en un vistazo",p:"El inglés separa la rutina de lo que ocurre ahora con más rigor que el español.",
+ t:[["Present simple","Present continuous"],["Rutinas y hábitos","Lo que pasa ahora mismo"],["Hechos siempre ciertos","Situaciones temporales"],["Gustos, ideas, estados","Acciones en desarrollo"]],
+ ej:[["I cook every evening.","Cocino todas las noches."],["I'm cooking now.","Estoy cocinando ahora."]],n:"En español «¿Qué haces?» sirve para las dos cosas. En inglés no: What do you do? pregunta por tu profesión y What are you doing? por este momento."},
+{h:"Present simple: afirmativa",p:"El verbo no cambia, salvo con he, she, it, que añaden una -s.",
+ t:[["Persona","Verbo"],["I, you, we, they","work"],["he, she, it","works"]],
+ ej:[["We live near the station.","Vivimos cerca de la estación."],["My sister lives in Leeds.","Mi hermana vive en Leeds."]]},
+{h:"Cómo se escribe la -s",p:"Casi siempre es una -s, pero hay tres cambios que conviene conocer.",
+ t:[["Si el verbo acaba en","Ejemplo"],["-s, -sh, -ch, -x, -o: añade -es","watch, watches / go, goes"],["consonante + y: cambia a -ies","study, studies"],["vocal + y: solo -s","play, plays"],["Irregular","have, has"]],
+ ej:[["He watches the news at nine.","Ve las noticias a las nueve."],["She has two children.","Tiene dos hijos."]]},
+{h:"Present simple: negativa",p:"Se usa don't, o doesn't con he, she, it. Después, el verbo va sin -s.",
+ ej:[["I don't drink coffee.","No bebo café."],["He doesn't drink coffee.","Él no bebe café."]],n:"Solo hay una -s por frase: si está en does, desaparece del verbo. Nunca He doesn't drinks."},
+{h:"Present simple: preguntas",p:"Do o does va delante de la persona. Si hay what, where o when, va lo primero.",
+ ej:[["Do you work at weekends?","¿Trabajas los fines de semana?"],["Where does your son study?","¿Dónde estudia tu hijo?"],["Does it rain a lot? Yes, it does.","¿Llueve mucho? Sí."]]},
+{h:"Present continuous: afirmativa",p:"Necesita dos piezas: to be (am, is, are) y el verbo en -ing. Si falta una, la frase está mal.",
+ t:[["Persona","Be + -ing"],["I","am working"],["he, she, it","is working"],["you, we, they","are working"]],
+ ej:[["They're waiting outside.","Están esperando fuera."],["The bus is coming.","Viene el autobús."]]},
+{h:"Cómo se escribe el -ing",p:"Lo normal es añadir -ing sin más. Estos son los cambios.",
+ t:[["Si el verbo acaba en","Ejemplo"],["-e muda: se quita","write, writing"],["Una vocal y una consonante, con acento al final: se dobla","run, running / sit, sitting"],["-ie: cambia a -y","lie, lying"]],
+ ej:[["She's writing an email.","Está escribiendo un correo."]]},
+{h:"Present continuous: negativa y preguntas",p:"Funciona igual que to be: not detrás para negar, y el verbo delante de la persona para preguntar.",
+ ej:[["I'm not listening.","No estoy escuchando."],["Is she sleeping?","¿Está durmiendo?"],["What are they doing?","¿Qué están haciendo?"]],n:"No mezcles los dos tiempos: Do you are working? no existe."},
+{h:"Verbos que no van en -ing",p:"Los verbos de estado hablan de gustos, ideas o posesión, no de acciones. Van en present simple aunque hables de ahora.",
+ t:[["Tipo","Verbos"],["Gustos y deseos","like, love, hate, want, need"],["Pensamiento","know, understand, believe, remember"],["Estado y posesión","be, belong"]],
+ ej:[["I want a coffee now.","Ahora quiero un café."],["I don't understand this.","No entiendo esto."]]},
+{h:"Palabras que te dan la pista",p:"En el examen, busca primero la expresión de tiempo. Casi siempre decide la respuesta.",
+ t:[["Present simple","Present continuous"],["every day, every year","now, right now"],["once / twice a week","at the moment"],["in the morning, at five","today, this week"],["always, usually, often, sometimes, never","Look! Listen!"]],
+ ej:[["I usually walk, but today I'm driving.","Normalmente voy andando, pero hoy voy en coche."]]},
+{h:"Dónde van always, usually, never",p:"Los adverbios de frecuencia van delante del verbo principal, pero detrás de to be.",
+ ej:[["She always arrives early.","Siempre llega pronto."],["She is always early.","Siempre es puntual."],["Do you often eat out?","¿Comes fuera a menudo?"]]},
+{h:"Errores típicos",p:"Compara lo que se suele decir con lo correcto.",
+ t:[["Incorrecto","Correcto"],["She work here.","She works here."],["He doesn't likes it.","He doesn't like it."],["I working now.","I'm working now."],["I am knowing him.","I know him."],["What do you do? (ahora)","What are you doing?"],["I go always by bus.","I always go by bus."]]}
+],
+ejer:[
+{k:"pick",t:"La forma del present simple",x:`My father {drives} a taxi.|drive/driving|My father = he: -s.
+They {don't speak} French.|doesn't speak/not speak|They: don't + verbo.
+{Does} your sister live here?|Do/Is|Your sister = she: does.
+He {doesn't eat} meat.|doesn't eats/don't eat|Doesn't + verbo sin -s.
+Laura {studies} at night.|studys/study|Consonante + y: -ies.
+The film {finishes} at ten.|finish/finishs|Tras -sh se añade -es.
+What time {do you get up}?|you get up/does you get up|Do + persona + verbo.
+My parents {have} a small shop.|has/having|Parents = they: have.
+Where {does he work}?|he works/does he works|Does + persona + verbo sin -s.
+Our dog {plays} in the garden every day.|plaies/play|Vocal + y: solo -s.`},
+{k:"pick",t:"La forma del present continuous",x:`I {am reading} a very good book.|reading/am read|Be + -ing: hacen falta las dos piezas.
+The children {are playing} outside.|is playing/playing|Children = they: are.
+{Is it raining}?|Does it raining/It is raining|Is + it + -ing.
+She {isn't working} today.|doesn't working/not working|Isn't + -ing.
+He is {running} for the bus.|runing/run|Run dobla la n: running.
+What {are you doing}?|do you doing/you are doing|Are + persona + -ing.
+We are {having} lunch.|haveing/have|Have pierde la -e: having.
+Anna and Tom {are dancing}.|is dancing/are danceing|Son dos: are. Dance pierde la -e.
+I {am not watching} the TV. You can turn it off.|don't watching/not am watching|Am + not + -ing.
+The cat is {lying} on my bed.|lieing/lie|Lie cambia a lying.`},
+{k:"pick",t:"¿Simple o continuous?",x:`Shh! The baby {is sleeping}.|sleeps|Ocurre en este momento.
+We {go} to the gym twice a week.|are going|Twice a week: rutina.
+Look! That man {is taking} your bike!|takes|Look! señala algo que pasa ahora.
+Water {freezes} at zero degrees.|is freezing|Hecho siempre cierto.
+I {love} this song.|am loving|Love es un verbo de estado.
+Sam can't come to the phone. He {is having} a shower.|has|Lo está haciendo ahora.
+She never {drinks} alcohol.|is drinking|Never expresa hábito.
+At the moment, they {are living} with her parents.|live|Situación temporal.
+{Do you know} the answer?|Are you knowing|Know es un verbo de estado.
+Nurses often {work} at night.|are working|Often: rutina.
+Why {are you laughing}? What's so funny?|do you laugh|Pregunta por este momento.
+I {need} some help with this form.|am needing|Need es un verbo de estado.`},
+{k:"write",t:"Escribe el verbo en present simple",x:`My brother {teaches} maths.|teach|Tras -ch: -es.
+We {do not have} a car.|have, negativo|We: don't + have.
+{Do you like} spicy food?|you / like|Do + you + verbo.
+She {goes} to work by train.|go|Go: goes.
+He {does not smoke}.|smoke, negativo|Doesn't + verbo sin -s.
+My grandmother {watches} TV every evening.|watch|Tras -ch: -es.
+The shops {close} at eight.|close|Shops es plural: sin -s.
+{Does the bus stop} here?|the bus / stop|The bus = it: does.
+It {snows} a lot in January.|snow|It: -s.
+How often {do they visit} you?|they / visit|Do + they + verbo.`},
+{k:"write",t:"Escribe el verbo en present continuous",x:`I {am making} dinner right now.|make|Make pierde la -e: making.
+They {are not listening} to me.|listen, negativo|Are + not + -ing.
+{Are you waiting} for someone?|you / wait|Are + you + -ing.
+The sun {is shining} today.|shine|Shine pierde la -e.
+She {is sitting} next to the window.|sit|Sit dobla la t.
+We {are studying} for the exam.|study|Study conserva la y: studying.
+What {is he doing} in the garage?|he / do|Is + he + -ing.
+He {is not feeling} well today.|feel, negativo|Is + not + -ing.
+My parents {are travelling} around Italy this week.|travel|En inglés británico, travelling lleva dos eles.
+{Is Maria using} the computer?|Maria / use|Use pierde la -e.`},
+{k:"write",t:"Decide el tiempo y escribe el verbo",x:`I usually {wear} jeans to work.|wear|Usually: rutina.
+Today I {am wearing} a suit.|wear|Today: situación temporal.
+Listen! Someone {is singing}.|sing|Listen! señala algo que pasa ahora.
+She {sings} in a choir every Friday.|sing|Every Friday: rutina.
+We {do not want} any coffee, thanks.|want, negativo|Want es un verbo de estado.
+Where's Dad? He {is washing} the car.|wash|Lo está haciendo ahora.
+He {washes} the car once a month.|wash|Once a month: rutina.
+{Do you understand} this exercise?|you / understand|Understand es un verbo de estado.
+Be careful! That dog {is running} towards you.|run|Ocurre en este momento.
+The sun {rises} in the east.|rise|Hecho siempre cierto.`},
+{k:"order",t:"Ordena las palabras",x:`She always arrives early.|Siempre llega pronto.
+What are you doing now?|¿Qué estás haciendo ahora?
+He does not work on Fridays.|No trabaja los viernes.
+Where does your brother live?|¿Dónde vive tu hermano?
+They are not playing football today.|Hoy no están jugando al fútbol.
+We are usually at home on Sundays.|Los domingos solemos estar en casa.
+Is your sister studying medicine?|¿Tu hermana está estudiando Medicina?
+How often do you go swimming?|¿Con qué frecuencia vas a nadar?`},
+{k:"fix",t:"Corrige el error",x:`She work in a bank.|She works in a bank|She lleva -s.
+I am wanting a glass of water.|I want a glass of water|Want no va en continuous.
+He doesn't plays tennis.|He doesn't play tennis|Tras doesn't, el verbo va sin -s.
+They playing in the park now.|They are playing in the park now|Falta are.
+Do you working today?|Are you working today|Con -ing se pregunta con be.
+I go always to work by bus.|I always go to work by bus|El adverbio va delante del verbo.
+Look! It snows.|Look! It is snowing|Pasa ahora: continuous.
+She is studying every day at six.|She studies every day at six;every day she studies at six|Every day: rutina.
+Where you live?|Where do you live|Falta do.`},
+{k:"tr",t:"Traduce al inglés",x:`Trabajo en un hospital.|I work in a hospital;I work at a hospital|Hecho habitual: present simple.
+Hoy no estoy trabajando.|I am not working today;today I am not working|Today: situación de hoy.
+¿Qué estás haciendo?|What are you doing;what are you doing now|Are + you + -ing.
+Mi hermano no come carne.|My brother does not eat meat|Doesn't + verbo sin -s.
+¿Juegas al tenis?|Do you play tennis|Pregunta por un hábito.
+Está lloviendo.|It is raining|El sujeto it es obligatorio.
+Ella nunca llega tarde.|She is never late;she never arrives late|Con be, never va detrás.
+Mis padres están viendo la televisión.|My parents are watching TV;my parents are watching television;my parents are watching the TV|Parents = they: are.
+No entiendo la pregunta.|I do not understand the question|Understand es un verbo de estado.
+Normalmente me levanto a las siete.|I usually get up at seven;usually I get up at seven;I usually get up at 7;I normally get up at seven;normally I get up at seven;I usually wake up at seven|Usually va delante del verbo.`},
+{k:"text",t:"Completa la llamada",d:"Ben llama a Carla un sábado por la mañana.",x:`Ben: Hi, Carla! What {are you doing/do you do/you doing}?
+Carla: Hi, Ben. {I'm cleaning/I clean/I cleaning} the kitchen. I {always clean/am always clean/clean always} it on Saturdays.
+Ben: Really? I {hate/am hating/hates} cleaning! {Is your brother helping/Does your brother helping/Your brother helps} you?
+Carla: No, he isn't. He {is sleeping/sleeps/sleep} at the moment. He {works/is working/work} at night, so he usually {goes/is going/go} to bed at eight in the morning.
+Ben: I see. Listen, some friends and I {are having/have/has} breakfast in town. {Do you want/Are you wanting/You want} to come?
+Carla: I'd love to, but it {is raining/rains/raining} here and I {don't have/am not having/doesn't have} an umbrella!
+Ben: No problem. I'll pick you up!`,why:"Fíjate en las pistas: on Saturdays y usually piden present simple; at the moment pide continuous; hate, want y have (posesión) no van en -ing."}
+]};
+
+</script>
+<script>
+{
+// Temario: [módulo, [[id, nombre], ...]]. Un tema se activa cuando existe TEMAS[id].
+const CURSO=[
+["Bases: A1 y A2",[["be","To be"],["there","There is, there are"],["pron","Pronombres personales y de objeto"],["ps","Present simple"],["pspc","Present simple y present continuous"],["ed","Pronunciación de -ed"],["pastc","Past continuous"],["pp","Present perfect"],["ppt","Present perfect: expresiones de tiempo"],["too","Too y enough"],["comp","Comparativos y superlativos"],["going","Be going to"],["pred","Hacer predicciones"],["count","Nombres contables e incontables"],["some","A, an, some, any"],["few","Few y little"],["much","Much, many, a lot of"],["indef","Pronombres indefinidos"],["wh","Preguntas con wh-"],["both","Both, either, neither"],["art","Artículos: a, an, the"],["poss","Posesivos"],["ptime","Preposiciones de tiempo"],["pplace","Preposiciones de lugar"],["imp","Imperativo"]]],
+["Avance: B1 y B2",[["rev","Repaso de tiempos verbales"],["modal","Verbos modales"],["con1","Conectores"],["con2","Conectores de contraste y causa"],["nar1","Narrative tenses I"],["nar2","Narrative tenses II"],["ger1","Gerundio e infinitivo I"],["ger2","Gerundio e infinitivo II"],["cond","Condicionales"],["coll","Collocations"],["phr","Phrasal verbs"],["tags","Question tags"],["used","Used to"],["fut","Formas de futuro"],["wish","Wish"],["pass","Voz pasiva"],["rel","Oraciones de relativo"],["rep","Reported speech"],["have","Have something done"]]]];
+const KEY="curso-ingles",$=i=>document.getElementById(i),ALL=CURSO.flatMap(m=>m[1]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const NOTE={pick:"Elige la opción correcta",write:"Escribe la forma que falta",order:"Toca las palabras en orden",fix:"Corrige la frase",tr:"Traduce al inglés",text:"Elige en cada hueco"};
+// w = {"tema:bloque:ejercicio": 1 acierto o 0 fallo la última vez}; leido = {tema: 1}
+let S={w:{},leido:{}};try{const x=JSON.parse(localStorage.getItem(KEY));if(x?.w)S={...S,...x}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+for(const id in TEMAS)TEMAS[id].ejer.forEach((b,n)=>{b.items=b.k=="text"?[...b.x.matchAll(/\{(.+?)\}/g)].map((m,i)=>({i,o:m[1].split("/")})):b.x.split("\n").map((l,i)=>{const p=l.split("|"),m=p[0].match(/^(.*?)\{(.+?)\}(.*)$/);
+  return b.k=="pick"?{i,a:m[1],s:m[2],b:m[3],ds:p[1].split("/"),why:p[2]}:b.k=="write"?{i,a:m[1],s:m[2],b:m[3],cue:p[1],why:p[2]}:b.k=="order"?{i,s:p[0],es:p[1],why:""}:{i,q:p[0],s:p[1].split(";")[0],alt:p[1].split(";"),why:p[2]}})});
+const score=(t,n)=>{const a=TEMAS[t].ejer[n].items,k=a.map(x=>S.w[`${t}:${n}:${x.i}`]);return{n:a.length,done:k.filter(x=>x!=null).length,ok:k.filter(x=>x).length}};
+const total=t=>TEMAS[t].ejer.map((_,n)=>score(t,n)).reduce((a,b)=>({n:a.n+b.n,done:a.done+b.done,ok:a.ok+b.ok}));
+const canSay="speechSynthesis"in self;
+const say=t=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;speechSynthesis.speak(u)};
+let Q=null;
+function head(t,d,id,tab){$("ti").textContent=t;$("de").textContent=d;$("up").hidden=!id;$("tabs").hidden=!id;document.title=id?`${t}: curso de inglés`:"Curso completo de inglés";
+  if(id)$("tabs").innerHTML=[["","Explicación"],["-ejercicios","Ejercicios"]].map(([s,n],i)=>`<a href="#${id}${s}" ${i==tab?'aria-current="page"':""}>${n}</a>`).join("");
+  document.querySelector(".hd").style.paddingBottom=id?"18px":"28px"}
+function route(){Q=null;const h=location.hash.slice(1),[id,ex]=h.split("-");scrollTo(0,0);if(!TEMAS[id])return home();const n=ALL.find(x=>x[0]==id)[1];head(n,TEMAS[id].resumen,id,ex?1:0);ex?sets(id):lesson(id)}
+function home(){
+  head("Curso completo","Gramática de A1 a B2, tema a tema. Primero la explicación con ejemplos y después los ejercicios.");let k=0;
+  $("m").innerHTML=CURSO.map(([m,ts])=>`<section class="mod"><h2>${m}</h2><ol class="stops">${ts.map(([id,n])=>{k++;if(!TEMAS[id])return`<li><span class="off">${k}. ${n}</span></li>`;const s=total(id);
+    return`<li><a href="#${id}"><b>${k}. ${n}</b><span class="mut">${s.done?`${s.ok} de ${s.n} ejercicios bien`:S.leido[id]?"Explicación leída. Te faltan los ejercicios":`Explicación y ${s.n} ejercicios`}</span></a></li>`}).join("")}</ol></section>`).join("")+'<p class="mut">Los temas en gris se irán activando poco a poco.</p>'}
+function lesson(id){
+  $("m").innerHTML=TEMAS[id].exp.map(s=>`<section class="sec"><h2>${esc(s.h)}</h2><p>${esc(s.p)}</p>`+(s.t?`<table><thead><tr>${s.t[0].map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${s.t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`:"")+
+    (s.ej?`<div class="ej">${s.ej.map(([a,b])=>`<div><b lang="en">${esc(a)}</b><span class="mut">${esc(b)}</span>${canSay?`<button data-say="${esc(a)}" aria-label="Escuchar: ${esc(a)}">Escuchar</button>`:""}</div>`).join("")}</div>`:"")+(s.n?`<p class="nota">${esc(s.n)}</p>`:"")+"</section>").join("")+`<button class="go" data-toex="${id}">Ir a los ejercicios</button>`}
+function sets(id){
+  const T=TEMAS[id],bad=T.ejer.flatMap((b,n)=>b.k=="text"?[]:b.items.filter(x=>S.w[`${id}:${n}:${x.i}`]===0).map(x=>[n,x.i])),s=total(id);
+  $("m").innerHTML=`<h2>${s.done?`Llevas ${s.ok} de ${s.n} bien`:`${s.n} ejercicios en ${T.ejer.length} bloques`}</h2><div class="sets">${bad.length?`<button data-bad="${id}" style="border-color:var(--red)"><b>Repasar mis fallos</b><span class="mut">${bad.length}</span></button>`:""}${T.ejer.map((b,n)=>{const c=score(id,n);return`<button data-set="${id}:${n}"><b>${n+1}. ${esc(b.t)}</b><span class="mut">${c.done?`${c.ok} de ${c.n}`:c.n}</span><span class="bar"><i style="width:${c.ok/c.n*100}%"></i></span></button>`}).join("")}</div>`;
+  $("m").bad=bad}
+const run=(id,list,title)=>{Q={id,list,i:0,ok:0,bad:[],title};scrollTo(0,0);draw()};
+$("m").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.say)return say(d.say);if(d.toex){S.leido[d.toex]=1;save();location.hash=d.toex+"-ejercicios";return}
+  if(d.bad)return run(d.bad,shuf($("m").bad),"Mis fallos");
+  if(d.set){const [id,n]=d.set.split(":"),B=TEMAS[id].ejer[n];return B.k=="text"?text(id,+n):run(id,B.items.map(x=>[+n,x.i]),B.t)}
+  if(b.id=="quit"||b.id=="back")return route();if(b.id=="again")return run(Q.id,Q.bad,"Mis fallos");
+  if(b.id=="chk")return check();if(b.id=="redo")return text(Q.id,Q.n);if(!Q||!Q.list)return;
+  if(b.id=="next"){Q.i++;scrollTo(0,0);draw()}else if(b.id=="idk")grade("",false);
+  else if(d.o){const x=cur();grade(d.o,d.o==x.s)}
+  else if(d.add){Q.pick.push(+d.add);order()}else if(d.del){Q.pick.splice(+d.del,1);order()}
+  else if(b.id=="okord"){const x=cur(),v=Q.pick.map(i=>Q.tok[i]).join(" ");grade(v,norm(v)==norm(x.s))}};
+$("m").onsubmit=e=>{e.preventDefault();const v=$("ans").value.trim(),x=cur();if(!v)return;grade(v,(x.alt||[x.s]).some(a=>same(v,a)))};
+const kind=()=>TEMAS[Q.id].ejer[Q.list[Q.i][0]].k,cur=()=>TEMAS[Q.id].ejer[Q.list[Q.i][0]].items[Q.list[Q.i][1]];
+const LONG=[[/\bwon't\b/g,"will not"],[/\bcan't\b|\bcannot\b/g,"can not"],[/n't\b/g," not"],[/'ll\b/g," will"],[/'ve\b/g," have"],[/'re\b/g," are"],[/'m\b/g," am"]];
+const norm=s=>{s=s.toLowerCase().replace(/[’`´]/g,"'");for(const [a,b]of LONG)s=s.replace(a,b);return s.replace(/[.?!,¿¡]/g,"").replace(/-/g," ").trim().replace(/\s+/g," ")};
+const same=(v,a)=>{const s=norm(v),t=norm(a);return[s,s.replace(/'s\b/g," is"),s.replace(/'s\b/g," has"),s.replace(/'d\b/g," would"),s.replace(/'d\b/g," had")].includes(t)};
+const frame=(sub)=>`<div id="play"><div class="top"><button class="alt" id="quit">Salir</button><div class="bar"><i style="width:${Q.list?Q.i/Q.list.length*100:0}%"></i></div><span class="mut">${sub}</span></div>`;
+function draw(){
+  if(Q.i>=Q.list.length)return end();const k=kind(),x=cur();Q.done=false;Q.pick=[];
+  let c="",a="",cue=NOTE[k];const idk='<button type="button" class="alt" id="idk">No lo sé</button>';
+  const form=(v="",ph)=>`<form style="display:grid;gap:10px"><input id="ans" value="${esc(v)}" aria-label="Tu respuesta" placeholder="${ph}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="go">Comprobar</button>${idk}</form>`;
+  if(k=="pick"||k=="write")c=esc(x.a)+'<span class="gap">&nbsp;</span>'+esc(x.b);
+  if(k=="pick")a=shuf([x.s,...x.ds]).map(o=>`<button class="o" lang="en" data-o="${esc(o)}">${esc(o)}</button>`).join("");
+  if(k=="write"){cue+=` (${x.cue})`;a=form("","Tu respuesta")}
+  if(k=="order"){c=esc(x.es);const w=x.s.replace(/[.?!]$/,"").split(" ");if(!/^(I|I'm|[A-Z][a-z]+(?='s))$/.test(w[0]))w[0]=w[0][0].toLowerCase()+w[0].slice(1);do{Q.tok=shuf(w)}while(w.length>2&&Q.tok.join(" ")==w.join(" "));Q.end=x.s.slice(-1);a='<div id="ord"></div>'}
+  if(k=="fix"){c=esc(x.q);a=form(x.q,"")}if(k=="tr"){c=esc(x.q);a=form("","En inglés")}
+  $("m").innerHTML=frame(`${Q.i+1} de ${Q.list.length}`)+`<p class="mut" style="margin-bottom:8px">${cue}</p><div id="card">${c}</div><div id="fb" role="status"></div><div id="acts">${a}</div></div>`;
+  if(k=="order")order();else if($("ans"))$("ans").focus({preventScroll:true})}
+function order(){$("ord").innerHTML=`<div class="tk ans" lang="en" aria-label="Tu frase">${Q.pick.map((t,i)=>`<button data-del="${i}">${esc(Q.tok[t])}</button>`).join("")}<span style="font-size:24px;align-self:center">${Q.end}</span></div><div class="tk" lang="en" style="margin:14px 0">${Q.tok.map((t,i)=>Q.pick.includes(i)?"":`<button data-add="${i}">${esc(t)}</button>`).join("")}</div><div style="display:grid;gap:10px"><button class="go" id="okord" ${Q.pick.length<Q.tok.length?'disabled style="opacity:.4"':""}>Comprobar</button><button class="alt" id="idk">No lo sé</button></div>`}
+function grade(v,r){if(Q.done)return;Q.done=true;const k=kind(),x=cur(),L=Q.list[Q.i];S.w[`${Q.id}:${L[0]}:${L[1]}`]=r?1:0;save();r?Q.ok++:Q.bad.push(L);
+  const good=x.s[0].toUpperCase()+x.s.slice(1),p=k=="tr"?(/^[¿]/.test(x.q)?"?":"."):k=="fix"?x.q.slice(-1):"";
+  $("card").innerHTML=k=="pick"||k=="write"?esc(x.a)+(r||!v?"":`<del>${esc(v)}</del> `)+`<span class="f">${esc(x.s)}</span>`+esc(x.b):(k=="fix"?`<del>${esc(x.q)}</del><br>`:`<span class="mut">${esc(x.q||x.es)}</span><br>${r||!v?"":`<del>${esc(v)}</del><br>`}`)+`<span class="f" lang="en">${esc(k=="tr"&&r?v:good+p)}</span>`;
+  $("fb").innerHTML=`<b class="r" style="color:var(${r?"--ok":"--red"})">${r?"Correcto":"No es correcto"}</b>${x.why?`<p>${esc(x.why)}</p>`:""}`;
+  $("acts").innerHTML='<button class="go" id="next">Siguiente</button>';$("next").focus({preventScroll:true});$("next").scrollIntoView({block:"nearest"})}
+function end(){$("m").innerHTML=`<div id="play"><div id="card"><p style="font-size:46px;font-weight:800;line-height:1.1">${Q.ok} de ${Q.list.length}</p><p style="font-size:18px">${Q.bad.length?"Repasa los fallos ahora, que los tienes frescos.":"Bloque perfecto."}</p></div><div id="acts">${Q.bad.length?'<button class="go" id="again">Repasar los fallos</button>':""}<button class="alt" id="back">Volver a los ejercicios</button></div></div>`}
+function text(id,n){const B=TEMAS[id].ejer[n];Q={id,n};let i=0;scrollTo(0,0);
+  $("m").innerHTML=frame(`${B.items.length} huecos`)+`<p class="mut" style="margin-bottom:8px">${esc(B.d)} ${NOTE.text}.</p><div id="card" class="dl" lang="en">${B.x.split("\n").map(l=>`<p>${l.split(/\{.+?\}/).map((p,j,a)=>{let h=esc(p).replace(/^([A-Z]\w*:)/,"<b>$1</b>");if(j<a.length-1){const o=B.items[i].o;h+=`<select id="g${i}" aria-label="Hueco ${i+1}"><option value="">…</option>${shuf(o).map(v=>`<option>${esc(v)}</option>`).join("")}</select>`;i++}return h}).join("")}</p>`).join("")}</div><div id="fb" role="status"></div><div id="acts"><button class="go" id="chk">Comprobar</button></div></div>`}
+function check(){const B=TEMAS[Q.id].ejer[Q.n],e=B.items.filter(x=>!$("g"+x.i).value).length;if(e){$("fb").innerHTML=`<b class="r">${e==1?"Falta 1 hueco":`Faltan ${e} huecos`} por completar.</b>`;return}
+  let ok=0;for(const x of B.items){const s=$("g"+x.i),v=s.value,r=v==x.o[0];ok+=r;S.w[`${Q.id}:${Q.n}:${x.i}`]=r?1:0;const t=document.createElement("span");t.innerHTML=(r?"":`<del>${esc(v)}</del> `)+`<span class="f">${esc(x.o[0])}</span>`;s.replaceWith(t)}save();
+  $("fb").innerHTML=`<b class="r">${ok} de ${B.items.length}</b><p>${esc(B.why)}</p>`;$("acts").innerHTML='<button class="go" id="back">Volver a los ejercicios</button><button class="alt" id="redo">Repetir</button>'}
+addEventListener("hashchange",route);route();
+self.__t={TEMAS,same,norm};
+}
+
+</script></body></html>

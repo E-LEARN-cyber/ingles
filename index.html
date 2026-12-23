@@ -14,10 +14,15 @@ header{background:#ffd21f;color:#15181f;overflow:hidden}
 .hero div{padding-bottom:38px}.hero svg{display:block;width:100%;overflow:visible}.hero div{position:relative;z-index:1}
 h1{font-size:clamp(50px,9vw,88px);line-height:.95;font-weight:800;margin:0 0 14px}.hero p{font-size:20px;line-height:1.4;max-width:30ch}
 @media(max-width:680px){.hero{grid-template-columns:minmax(0,1fr);gap:0}.hero div{padding-bottom:14px}}
+#copia{margin-top:44px;border-top:4px solid var(--ink);padding-top:26px}#copia h2{font-size:28px;line-height:1.1;margin:0 0 6px}#copia p{max-width:66ch}
+.bt{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}button{font:inherit;font-weight:800;min-height:48px;padding:10px 20px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}button.sec{background:none;color:inherit}button:hover{text-decoration:underline}button:focus-visible{outline:4px solid #ffd21f;outline-offset:3px}
+#aviso:not(:empty){border:2px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:16px}#copia ol{padding-left:22px;max-width:66ch}#copia li{margin-bottom:8px}[hidden]{display:none!important}
 main>h2{font-size:28px;line-height:1.1;margin:44px 0 6px}
 #tips{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 36px}
 #tips li{border-top:2px solid var(--line);padding:14px 0 18px}#tips b{display:block;font-size:19px}
-#apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+#curso{margin-top:16px}#curso a{border-radius:14px;padding:26px 24px 44px;min-height:220px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}#curso a h2{font-size:clamp(34px,6vw,48px)}#curso a p{max-width:48ch;font-size:19px}#curso a b{background:#ffd21f}
+#curso a::after{content:"";position:absolute;left:0;right:0;bottom:16px;height:6px;background:repeating-linear-gradient(90deg,#fff 0 34px,transparent 34px 62px)}
+#apps{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
 #apps>*{border-radius:14px;padding:24px;min-height:210px;display:flex;flex-direction:column;gap:8px}
 a{color:#fff;text-decoration:none}a h2{font-size:32px;line-height:1.1;font-weight:800;margin:0}p{margin:0}
 a span{margin-top:auto;font-weight:600;font-size:15px}a b{align-self:flex-start;background:#fff;color:#15181f;border-radius:8px;padding:10px 20px}a:hover b{text-decoration:underline}
@@ -35,7 +40,8 @@ a:focus-visible{outline:4px solid #ffd21f;outline-offset:3px}
 <g><rect x="4" y="100" width="108" height="72" rx="9" fill="#00673a" stroke="#fff" stroke-width="4"/><text x="58" y="152" font-size="44" fill="#ffd21f">A1</text></g>
 <g><rect x="204" y="52" width="100" height="66" rx="9" fill="#00673a" stroke="#fff" stroke-width="4"/><text x="254" y="100" font-size="40" fill="#ffd21f">A2</text></g>
 <g><rect x="402" y="8" width="100" height="66" rx="9" fill="#fff" stroke="#15181f" stroke-width="4"/><text x="452" y="56" font-size="40" fill="#15181f">B1</text></g></g></svg></div></header>
-<main><div id="apps"></div>
+<main><h2 style="margin-top:0">Curso completo</h2><p>Empieza por aquí si quieres ir en orden.</p><div id="curso"></div>
+<h2>Practica por tu cuenta</h2><p>Para reforzar lo que más te cuesta.</p><div id="apps"></div>
 <h2>Para no perder tu progreso</h2><p>Se guarda solo en tu navegador. Nadie más puede verlo.</p>
 <ul id="tips">
 <li><b>Usa siempre el mismo navegador</b>Lo que hagas en el móvil no aparece en el ordenador, y al revés.</li>
@@ -44,28 +50,48 @@ a:focus-visible{outline:4px solid #ffd21f;outline-offset:3px}
 <li><b>Cuidado al borrar datos</b>Si eliminas los datos de navegación, también eliminas tu progreso.</li>
 <li><b>Un navegador por persona</b>Si lo compartís, compartís también el progreso.</li>
 <li><b>Mejor poco cada día</b>Con 5 o 10 minutos diarios, los repasos llegan cuando toca.</li>
-</ul></main>
+</ul>
+<section id="copia"><h2>Copia de seguridad</h2>
+<p>Descarga tu progreso para no perderlo o para pasarlo a otro dispositivo.</p>
+<div class="bt"><button id="bajar">Descargar mi progreso</button><button id="subir" class="sec">Recuperar una copia</button><input type="file" id="arch" accept=".json,application/json" aria-label="Archivo con la copia" hidden></div>
+<div id="aviso" role="status"></div>
+<ol><li><b>Descarga el archivo.</b> Se llama «progreso-ingles» y la fecha. Incluye todas las apps de esta web.</li>
+<li><b>Guárdalo donde lo encuentres.</b> Por ejemplo, en Drive, en iCloud o en un correo a ti mismo. No hace falta abrirlo.</li>
+<li><b>Recupéralo cuando lo necesites.</b> Entra en esta página desde el otro dispositivo, pulsa «Recuperar una copia» y elige el archivo.</li></ol>
+<p>Al recuperar una copia se sustituye el progreso que haya en ese dispositivo. La copia no se actualiza sola: descarga una nueva de vez en cuando.</p></section></main>
 <script>
 /* ====== TUS APPS ======
    Para añadir una: sube su archivo .html junto a este, copia un bloque { ... },
-   pégalo debajo del último y cambia los textos entre comillas. No olvides la coma final. */
+   pégalo debajo del último y cambia los textos entre comillas. No olvides la coma final.
+   "clave" es el nombre con el que la app guarda su progreso: hace falta para la copia. */
 const APPS = [
+  {
+    nombre: "Curso completo",
+    descripcion: "Gramática de A1 a B2, tema a tema: primero la explicación con ejemplos y después los ejercicios.",
+    archivo: "curso.html",
+    clave: "curso-ingles",
+    color: "#2b2f38",
+    curso: true, // sale en su propio apartado
+  },
   {
     nombre: "Vocabulario",
     descripcion: "440 palabras de A1 a B1 con repaso espaciado.",
     archivo: "vocabulario-ingles.html",
+    clave: "vocab-en-b1",
     color: "#00673a",
   },
   {
     nombre: "Gramática",
     descripcion: "Tiempos verbales, preposiciones y condicionales según tus fallos.",
     archivo: "gramatica-ingles.html",
+    clave: "gram-en-b1",
     color: "#1f3da8",
   },
   {
     nombre: "Tiempos para Aptis",
     descripcion: "Tiempos verbales de A1 a B2, con simulacro de 25 preguntas.",
     archivo: "tiempos-aptis.html",
+    clave: "aptis-tiempos",
     color: "#b8340b",
   },
 ];
@@ -74,6 +100,7 @@ const APPS = [
 // Progreso que guardan las apps en este navegador
 const leer = k => { try { return JSON.parse(localStorage.getItem(k)) } catch { return null } };
 const PROGRESO = {
+  "curso.html": () => { const w = Object.values(leer("curso-ingles")?.w || {}); return w.length ? `${w.length} ${w.length == 1 ? "ejercicio hecho" : "ejercicios hechos"}, ${w.filter(x => x).length} bien` : "" },
   "vocabulario-ingles.html": () => { const s = leer("vocab-en-b1"), n = s?.w && Object.keys(s.w).length; return n ? `${n} ${n == 1 ? "palabra vista" : "palabras vistas"}` : "" },
   "gramatica-ingles.html": () => aciertos("gram-en-b1"),
   "tiempos-aptis.html": () => aciertos("aptis-tiempos"),
@@ -82,16 +109,53 @@ function aciertos(clave) { const s = leer(clave), n = s?.log?.length; return n ?
 const caja = document.getElementById("apps");
 const poner = (padre, tipo, texto) => { const e = document.createElement(tipo); e.textContent = texto; padre.append(e); return e };
 function pintar() {
-  caja.replaceChildren();
+  caja.replaceChildren(); document.getElementById("curso").replaceChildren();
   for (const app of APPS) {
     const a = document.createElement("a");
     a.href = app.archivo; a.style.background = app.color;
     poner(a, "h2", app.nombre); poner(a, "p", app.descripcion);
     poner(a, "span", PROGRESO[app.archivo] ? PROGRESO[app.archivo]() || "Sin empezar en este dispositivo" : "");
-    poner(a, "b", "Abrir"); caja.append(a);
+    poner(a, "b", app.curso ? "Entrar en el curso" : "Abrir"); (app.curso ? document.getElementById("curso") : caja).append(a);
   }
   poner(caja, "div", "Próximamente, más apps").className = "next";
 }
 pintar();
 addEventListener("pageshow", pintar);
+
+/* ====== COPIA DE SEGURIDAD ====== */
+const $ = id => document.getElementById(id);
+const decir = (texto, botones = []) => {
+  $("aviso").replaceChildren(); poner($("aviso"), "p", texto);
+  if (botones.length) { const d = poner($("aviso"), "div", ""); d.className = "bt"; d.style.marginBottom = 0; for (const [t, f, c] of botones) { const b = poner(d, "button", t); b.className = c || ""; b.onclick = f } }
+};
+$("bajar").onclick = async () => {
+  const datos = {};
+  for (const a of APPS) { const d = a.clave && leer(a.clave); if (d) datos[a.clave] = d }
+  if (!Object.keys(datos).length) return decir("Todavía no hay progreso en este navegador. Practica un poco y vuelve.");
+  const h = new Date(), dia = [h.getFullYear(), h.getMonth() + 1, h.getDate()].map(n => String(n).padStart(2, "0")).join("-");
+  const f = new File([JSON.stringify({ web: "ruta-b1", fecha: h.toISOString(), datos })], `progreso-ingles-${dia}.json`, { type: "application/json" });
+  // En iPhone y iPad, el menú de compartir permite «Guardar en Archivos»
+  if (/iPhone|iPad/.test(navigator.userAgent) || navigator.platform == "MacIntel" && navigator.maxTouchPoints > 1) {
+    try { if (navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f] }); return decir("Listo. Si has elegido «Guardar en Archivos», la copia está ahí.") } }
+    catch (e) { if (e.name == "AbortError") return decir("No se ha guardado la copia.") }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  decir(`Copia creada: ${f.name}. Búscala en tus descargas.`);
+};
+$("subir").onclick = () => $("arch").click();
+$("arch").onchange = async () => {
+  const f = $("arch").files[0]; $("arch").value = ""; if (!f) return;
+  let c, validas = [];
+  try {
+    // Se quitan los signos < para que un archivo manipulado no pueda meter código
+    c = JSON.parse(await f.text(), (k, v) => typeof v == "string" ? v.replace(/</g, "") : v);
+    if (c.web == "ruta-b1") validas = APPS.filter(a => { const d = a.clave && c.datos?.[a.clave]; return d && typeof d == "object" && (Array.isArray(d.log) || d.w && typeof d.w == "object") });
+  } catch {}
+  if (!validas.length) return decir("Ese archivo no es una copia de esta web. Elige el que empieza por «progreso-ingles».");
+  const fecha = new Date(c.fecha), cuando = isNaN(fecha) ? "" : ` del ${fecha.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })}`;
+  decir(`Copia${cuando} con ${validas.map(a => a.nombre).join(", ")}. Sustituirá el progreso que tengas aquí en esas apps.`, [
+    ["Recuperar", () => { try { for (const a of validas) localStorage.setItem(a.clave, JSON.stringify(c.datos[a.clave])); pintar(); decir("Progreso recuperado. Ya puedes seguir donde lo dejaste.") } catch { decir("Este navegador no deja guardar datos. Prueba fuera del modo incógnito.") } }],
+    ["Cancelar", () => decir("No se ha cambiado nada."), "sec"]]);
+};
 </script></body></html>
