@@ -721,6 +721,8 @@ const score=(t,n)=>{const a=TEMAS[t].ejer[n].items,k=a.map(x=>S.w[`${t}:${n}:${x
 const total=t=>TEMAS[t].ejer.map((_,n)=>score(t,n)).reduce((a,b)=>({n:a.n+b.n,done:a.done+b.done,ok:a.ok+b.ok}));
 const canSay="speechSynthesis"in self;
 const say=t=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;speechSynthesis.speak(u)};
+// Columnas de las tablas que están en inglés: ahí se pueden tocar las palabras
+const EN=["Ejemplo","Correcto","Presente","Pasado","Objeto","Sujeto","Verbos","Pregunta","Afirmación","Expresión","Contracción","Completa","En inglés","Be + -ing","Al final","Delante del verbo","Con be","Con otro verbo"];
 let Q=null;
 function head(t,d,id,tab){$("ti").textContent=t;$("de").textContent=d;$("up").hidden=!id;$("tabs").hidden=!id;document.title=id?`${t}: curso de inglés`:"Curso completo de inglés";
   if(id)$("tabs").innerHTML=[["","Explicación"],["-ejercicios","Ejercicios"]].map(([s,n],i)=>`<a href="#${id}${s}" ${i==tab?'aria-current="page"':""}>${n}</a>`).join("");
@@ -731,7 +733,7 @@ function home(){
   $("m").innerHTML=CURSO.map(([m,ts])=>`<section class="mod"><h2>${m}</h2><ol class="stops">${ts.map(([id,n])=>{k++;if(!TEMAS[id])return`<li><span class="off">${k}. ${n}</span></li>`;const s=total(id);
     return`<li><a href="#${id}"><b>${k}. ${n}</b><span class="mut">${s.done?`${s.ok} de ${s.n} ejercicios bien`:S.leido[id]?"Explicación leída. Te faltan los ejercicios":`Explicación y ${s.n} ejercicios`}</span></a></li>`}).join("")}</ol></section>`).join("")+'<p class="mut">Los temas en gris se irán activando poco a poco.</p>'}
 function lesson(id){
-  $("m").innerHTML=TEMAS[id].exp.map(s=>`<section class="sec"><h2>${esc(s.h)}</h2><p>${esc(s.p)}</p>`+(s.t?`<table><thead><tr>${s.t[0].map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${s.t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`:"")+
+  $("m").innerHTML=TEMAS[id].exp.map(s=>`<section class="sec"><h2>${esc(s.h)}</h2><p>${esc(s.p)}</p>`+(s.t?`<table><thead><tr>${s.t[0].map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${s.t.slice(1).map(r=>`<tr>${r.map((c,j)=>`<td ${EN.includes(s.t[0][j])?'lang="en"':""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`:"")+
     (s.ej?`<div class="ej">${s.ej.map(([a,b])=>`<div><b lang="en">${esc(a)}</b><span class="mut">${esc(b)}</span>${canSay?`<button data-say="${esc(a)}" aria-label="Escuchar: ${esc(a)}">Escuchar</button>`:""}</div>`).join("")}</div>`:"")+(s.n?`<p class="nota">${esc(s.n)}</p>`:"")+"</section>").join("")+`<button class="go" data-toex="${id}">Ir a los ejercicios</button>`}
 function sets(id){
   const T=TEMAS[id],bad=T.ejer.flatMap((b,n)=>b.k=="text"?[]:b.items.filter(x=>S.w[`${id}:${n}:${x.i}`]===0).map(x=>[n,x.i])),s=total(id);
@@ -763,12 +765,12 @@ function draw(){
   if(k=="write"){cue+=` (${x.cue})`;a=form("","Tu respuesta")}
   if(k=="order"){c=esc(x.es);const w=x.s.replace(/[.?!]$/,"").split(" ");if(!/^(I|I'm|[A-Z][a-z]+(?='s))$/.test(w[0]))w[0]=w[0][0].toLowerCase()+w[0].slice(1);do{Q.tok=shuf(w)}while(w.length>2&&Q.tok.join(" ")==w.join(" "));Q.end=x.s.slice(-1);a='<div id="ord"></div>'}
   if(k=="fix"){c=esc(x.q);a=form(x.q,"")}if(k=="tr"){c=esc(x.q);a=form("","En inglés")}
-  $("m").innerHTML=frame(`${Q.i+1} de ${Q.list.length}`)+`<p class="mut" style="margin-bottom:8px">${cue}</p><div id="card">${c}</div><div id="fb" role="status"></div><div id="acts">${a}</div></div>`;
+  $("m").innerHTML=frame(`${Q.i+1} de ${Q.list.length}`)+`<p class="mut" style="margin-bottom:8px">${cue}</p><div id="card" ${k=="pick"||k=="write"||k=="fix"?'lang="en"':""}>${c}</div><div id="fb" role="status"></div><div id="acts">${a}</div></div>`;
   if(k=="order")order();else if($("ans"))$("ans").focus({preventScroll:true})}
 function order(){$("ord").innerHTML=`<div class="tk ans" lang="en" aria-label="Tu frase">${Q.pick.map((t,i)=>`<button data-del="${i}">${esc(Q.tok[t])}</button>`).join("")}<span style="font-size:24px;align-self:center">${Q.end}</span></div><div class="tk" lang="en" style="margin:14px 0">${Q.tok.map((t,i)=>Q.pick.includes(i)?"":`<button data-add="${i}">${esc(t)}</button>`).join("")}</div><div style="display:grid;gap:10px"><button class="go" id="okord" ${Q.pick.length<Q.tok.length?'disabled style="opacity:.4"':""}>Comprobar</button><button class="alt" id="idk">No lo sé</button></div>`}
 function grade(v,r){if(Q.done)return;Q.done=true;const k=kind(),x=cur(),L=Q.list[Q.i];S.w[`${Q.id}:${L[0]}:${L[1]}`]=r?1:0;save();r?Q.ok++:Q.bad.push(L);
   const good=x.s[0].toUpperCase()+x.s.slice(1),p=k=="tr"?(/^[¿]/.test(x.q)?"?":"."):k=="fix"?x.q.slice(-1):"";
-  $("card").innerHTML=k=="pick"||k=="write"?esc(x.a)+(r||!v?"":`<del>${esc(v)}</del> `)+`<span class="f">${esc(x.s)}</span>`+esc(x.b):(k=="fix"?`<del>${esc(x.q)}</del><br>`:`<span class="mut">${esc(x.q||x.es)}</span><br>${r||!v?"":`<del>${esc(v)}</del><br>`}`)+`<span class="f" lang="en">${esc(k=="tr"&&r?v:good+p)}</span>`;
+  $("card").removeAttribute("lang");if(k=="pick"||k=="write"||k=="fix")$("card").lang="en";$("card").innerHTML=k=="pick"||k=="write"?esc(x.a)+(r||!v?"":`<del>${esc(v)}</del> `)+`<span class="f">${esc(x.s)}</span>`+esc(x.b):(k=="fix"?`<del>${esc(x.q)}</del><br>`:`<span class="mut">${esc(x.q||x.es)}</span><br>${r||!v?"":`<del>${esc(v)}</del><br>`}`)+`<span class="f" lang="en">${esc(k=="tr"&&r?v:good+p)}</span>`;
   $("fb").innerHTML=`<b class="r" style="color:var(${r?"--ok":"--red"})">${r?"Correcto":"No es correcto"}</b>${x.why?`<p>${esc(x.why)}</p>`:""}`;
   $("acts").innerHTML='<button class="go" id="next">Siguiente</button>';$("next").focus({preventScroll:true});$("next").scrollIntoView({block:"nearest"})}
 function end(){$("m").innerHTML=`<div id="play"><div id="card"><p style="font-size:46px;font-weight:800;line-height:1.1">${Q.ok} de ${Q.list.length}</p><p style="font-size:18px">${Q.bad.length?"Repasa los fallos ahora, que los tienes frescos.":"Bloque perfecto."}</p></div><div id="acts">${Q.bad.length?'<button class="go" id="again">Repasar los fallos</button>':""}<button class="alt" id="back">Volver a los ejercicios</button></div></div>`}
@@ -781,4 +783,6 @@ addEventListener("hashchange",route);route();
 self.__t={TEMAS,same,norm};
 }
 
-</script></body></html>
+</script>
+<script src="palabras.js"></script>
+</body></html>

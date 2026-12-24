@@ -586,7 +586,7 @@ function draw(){
     if(q.f)a.className="two";a.innerHTML=q.f?'<button class="alt" data-k="0">No la sabía</button><button class="go" data-k="1">La sabía</button>':'<button class="go" data-f="1">Ver traducción</button>';return}
   if(q.k=="write"){c.innerHTML=`<p class="w">${esc(w.es)}</p><p class="s" lang="en">${hole(w)}</p><p class="mut">Empieza por «${esc(w.en[0])}»</p>`;
     if(q.a==null){a.innerHTML='<form id="wf" style="display:grid;gap:10px"><input id="ans" aria-label="Palabra en inglés" placeholder="En inglés" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="go">Comprobar</button><button type="button" class="alt" id="idk">No lo sé</button></form>';$("ans").focus();return}}
-  else{const g=q.k=="gap";c.innerHTML=g?`<p class="s" lang="en">${hole(w)}</p>`:`<p class="w">${esc(q.rev?w.es:w.en)}</p>${q.rev?"":sayBtn(w.en)}`;
+  else{const g=q.k=="gap";c.innerHTML=g?`<p class="s" lang="en">${hole(w)}</p>`:`<p class="w" ${q.rev?"":'lang="en"'}>${esc(q.rev?w.es:w.en)}</p>${q.rev?"":sayBtn(w.en)}`;
     a.innerHTML=q.o.map(o=>`<button class="o ${q.a==null?"":o==w.en?"ok":o==q.a?"no":""}" data-o="${esc(o)}" ${q.a==null?"":"disabled"}>${esc(g||q.rev?o:BY[o].es)}</button>`).join("")}
   if(q.a!=null){const f=$("fb");f.className=q.r?"good":"bad";f.textContent=q.r?"¡Correcto!":q.k=="write"&&q.a?`No es «${q.a}».`:"La respuesta era otra.";
     c.innerHTML=`<p class="w" lang="en">${esc(w.en)}</p>${sayBtn(w.en)}<p class="t">${esc(w.es)}</p><p lang="en">${esc(w.ex)}</p>`;
@@ -636,4 +636,5 @@ if(self.claude?.use){
 }
 }
 </script>
+<script src="palabras.js"></script>
 </body></html>

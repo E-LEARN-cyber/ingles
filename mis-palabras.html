@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" data-palabras="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mis palabras</title><meta name="description" content="Tus tarjetas de vocabulario en inglés, hechas con las palabras que guardas en las apps.">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Palabras">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1015);--ink:light-dark(#26101b,#faeef4);--mut:light-dark(#6d5561,#c1a9b5);--line:light-dark(#dcc6d1,#533a47);--hot:#a3195b;--link:light-dark(#a3195b,#ff8fc0);--ok:light-dark(#00673a,#6fd3a1);--red:light-dark(#b01425,#ff8b94)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Overpass,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{line-height:1.08;font-weight:800}h2{font-size:27px}button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:46px;border:0;background:none;border-radius:8px}:focus-visible{outline:3px solid #ffd21f;outline-offset:2px;box-shadow:0 0 0 2px #26101b}
+.in{max-width:760px;margin:auto;padding-inline:max(4vw,16px)}[hidden]{display:none!important}.mut{color:var(--mut);font-size:15px}.go{background:var(--hot);color:#fff;font-weight:800;padding:12px 22px}.alt{border:2px solid var(--line);font-weight:600;padding:8px 18px}
+header{background:var(--hot);color:#fff}header a{color:#fff;font-weight:600;display:inline-block;padding:16px 0 6px}header .in{padding-bottom:28px}h1{font-size:clamp(36px,8vw,56px)}header p{margin-top:10px;max-width:44ch;font-size:18px}
+main{padding-block:28px 60px}.row{display:flex;flex-wrap:wrap;gap:10px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 22px}.chips button{border:2px solid var(--line);padding:6px 15px;font-weight:600}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#cd{width:100%;padding:0;perspective:1200px;display:block;border-radius:20px}.f3{position:relative;display:grid;transform-style:preserve-3d;transition:transform .45s}.vu .f3{transform:rotateY(180deg)}
+.cara{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-height:300px;border-radius:20px;padding:26px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;border:3px solid var(--hot)}.cara.d{background:var(--hot);color:#fff;transform:rotateY(180deg)}.cara b{font-size:clamp(32px,9vw,50px);line-height:1.1;overflow-wrap:anywhere;font-weight:800}.cara .fr{font-size:19px}mark{background:none;color:inherit;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:18px}.bar{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--link)}
+.acts{display:grid;gap:10px;margin-top:16px}.two{grid-template-columns:1fr 1fr}.acts button{min-height:54px}
+input{width:100%;min-height:52px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 14px;font-size:18px}
+.li{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}.li b{font-size:20px}.li .e{grid-column:1/-1}.li button{border:2px solid var(--line);padding:6px 14px;font-weight:600;font-size:15px}
+.vac{border:2px dashed var(--line);border-radius:16px;padding:26px 22px}.vac ol{padding-left:22px;margin:12px 0 18px}.vac a{color:var(--link);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="in"><a href="./index.html">Menú</a><h1>Mis palabras</h1><p id="sub"></p></div></header>
+<main class="in"><section id="ini"></section><section id="ses" hidden></section>
+<section id="lis"><h2 style="margin-top:40px">Todas tus palabras</h2><form id="add" class="row" style="margin:14px 0"><label for="nw" class="mut" style="width:100%">Añade una palabra en inglés</label><input id="nw" style="flex:1 1 180px;width:auto" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40"><button class="go">Añadir</button></form><div id="bus" hidden><label for="q" class="mut">Buscar en tu lista</label><input id="q" type="search" autocomplete="off"></div><div id="filas" style="margin-top:14px"></div></section>
+<p class="mut" style="margin-top:40px;border-top:1px solid var(--line);padding-top:16px">Tus palabras se guardan solo en este navegador. Diccionario adaptado de <a href="https://freedict.org/" style="color:inherit">FreeDict</a> y <a href="https://www.wikdict.com/" style="color:inherit">WikDict</a>, con datos de los colaboradores de <a href="https://www.wiktionary.org/" style="color:inherit">Wiktionary</a>. Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" style="color:inherit">CC BY-SA 4.0</a>. Se han seleccionado y corregido entradas.</p></main>
+<script src="palabras.js"></script>
+<script>
+{
+const P=Palabras,esc=P.esc,$=i=>document.getElementById(i);let S=P.leer(),Q=null,cara="en",modo="tar";
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const todas=()=>Object.keys(S.w),toca=()=>todas().filter(w=>(S.w[w].d||0)<=P.hoy());
+const marca=(f,v)=>{const i=v?f.toLowerCase().indexOf(String(v).toLowerCase()):-1;return i<0?esc(f):esc(f.slice(0,i))+"<mark>"+esc(f.slice(i,i+v.length))+"</mark>"+esc(f.slice(i+v.length))};
+const hueco=(f,v)=>{const i=v?f.toLowerCase().indexOf(String(v).toLowerCase()):-1;return i<0?"":esc(f.slice(0,i))+"_____"+esc(f.slice(i+v.length))};
+const n=(a,s,p)=>`${a} ${a==1?s:p}`;
+function inicio(){S=P.leer();const t=todas().length,h=toca().length;$("ses").hidden=true;$("ini").hidden=$("lis").hidden=false;
+  $("sub").textContent=t?`${n(t,"palabra guardada","palabras guardadas")}, ${h?`${h} para repasar hoy`:"ninguna pendiente hoy"}.`:"Las palabras que guardes se convierten en tarjetas para repasar.";
+  $("ini").innerHTML=!t?'<div class="vac"><h2>Aún no tienes palabras</h2><ol><li>Entra en el curso o en una app.</li><li>Toca una palabra en inglés que no conozcas.</li><li>Pulsa «Guardar palabra» y aparecerá aquí.</li></ol><a href="./curso.html">Ir al curso</a></div>':
+  `<h2>Repasar</h2><div class="chips" style="margin-bottom:10px">${[["tar","Tarjetas"],["esc","Escribir"]].map(([k,x])=>`<button data-m="${k}" aria-pressed="${modo==k}">${x}</button>`).join("")}</div>${modo=="tar"?`<p class="mut">Primero ves la palabra en</p><div class="chips">${[["en","Inglés"],["es","Español"]].map(([k,x])=>`<button data-c="${k}" aria-pressed="${cara==k}">${x}</button>`).join("")}</div>`:'<p class="mut" style="margin-bottom:22px">Ves la traducción y escribes la palabra en inglés.</p>'}<button class="go" id="ya">${h?`Repasar ${n(Math.min(h,20),"palabra","palabras")}`:"Repasar de todas formas"}</button>`;filas()}
+$("ini").onclick=e=>{const d=e.target.dataset;if(d.m){modo=d.m;inicio()}else if(d.c){cara=d.c;inicio()}else if(e.target.id=="ya"){const h=toca();empezar(shuf(h.length?h:todas()).slice(0,20))}};
+function empezar(l){Q={l,i:0,ok:0,mal:[],v:false,a:null};$("ini").hidden=$("lis").hidden=true;$("ses").hidden=false;ver();scrollTo(0,0)}
+function ver(){
+  if(Q.i>=Q.l.length){const m=[...new Set(Q.mal)];$("ses").innerHTML=`<p style="font-size:46px;font-weight:800;line-height:1.1">${Q.ok} de ${Q.l.length}</p><p style="margin-top:8px">${m.length?"Las que no sabías vuelven a salir hoy.":"Las sabías todas."}</p><div class="acts">${m.length?'<button class="go" data-otra="1">Repetir las que no sabía</button>':""}<button class="alt" data-fin="1">Volver a mis palabras</button></div>`;return}
+  const w=Q.l[Q.i],x=S.w[w],top=`<div class="top"><button class="alt" data-fin="1">Salir</button><div class="bar"><i style="width:${Q.i/Q.l.length*100}%"></i></div><span class="mut">${Q.i+1} de ${Q.l.length}</span></div>`;
+  if(modo=="esc"){const h=x.fr&&hueco(x.fr,x.v);
+    $("ses").innerHTML=top+`<div class="cara" style="min-height:220px"><b>${esc(Q.a==null?x.es:w)}</b>${Q.a==null?(h?`<span class="fr" lang="en">${h}</span>`:""):`<span>${esc(x.es)}</span>${x.fr?`<span class="fr" lang="en">${marca(x.fr,x.v)}</span>`:""}`}</div>`+(Q.a==null?`<form class="acts" id="fo"><input id="rs" aria-label="Palabra en inglés" placeholder="En inglés" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="go">Comprobar</button><button type="button" class="alt" data-nose="1">No lo sé</button></form>`:`<p role="status" style="margin-top:14px;font-weight:800;color:var(${Q.r?"--ok":"--red"})">${Q.r?"Correcto":Q.a?`No es «${esc(Q.a)}»`:"La respuesta es esta"}</p><div class="acts"><button class="go" data-sig="1">Siguiente</button></div>`);
+    if(Q.a==null)$("rs").focus({preventScroll:true});else $("ses").querySelector("[data-sig]").focus({preventScroll:true});return}
+  const en=`<b lang="en">${esc(w)}</b>`,es=`<b>${esc(x.es)}</b>`,fr=x.fr?`<span class="fr" lang="en">${marca(x.fr,x.v)}</span>`:"";
+  $("ses").innerHTML=top+`<button id="cd" aria-label="Dar la vuelta a la tarjeta"><span class="f3"><span class="cara">${cara=="en"?en:es}<span class="mut">Toca para darle la vuelta</span></span><span class="cara d" aria-hidden="true">${cara=="en"?es:en}${fr}</span></span></button><div class="acts" id="ac"></div>`;botones()}
+function botones(){const v=Q.v;$("cd").classList.toggle("vu",v);const c=$("cd").querySelectorAll(".cara");c[0].ariaHidden=v;c[1].ariaHidden=!v;$("ac").className="acts"+(v?" two":"");
+  $("ac").innerHTML=(v?'<button class="alt" data-k="0">No la sabía</button><button class="go" data-k="1">La sabía</button>':"")+("speechSynthesis"in self&&(cara=="en"||v)?`<button class="alt" data-voz="1" ${v?'style="grid-column:1/-1"':""}>Escuchar</button>`:"")}
+function nota(r){const w=Q.l[Q.i],A=P.leer(),x=A.w[w];if(x){const h=P.hoy();if(!r){x.c=0;x.d=h}else if((x.d||0)<=h){x.c=Math.min(5,(x.c||0)+1);x.d=h+P.GAP[x.c]}P.guardar(A);S=A}r?Q.ok++:Q.mal.push(w)}
+$("ses").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(b.id=="cd"){Q.v=!Q.v;botones()}else if(d.voz)P.hablar(Q.l[Q.i]);else if(d.fin){Q=null;inicio()}else if(d.otra)empezar(shuf([...new Set(Q.mal)]));
+  else if(d.k){nota(d.k=="1");Q.i++;Q.v=false;ver()}else if(d.nose){Q.a="";Q.r=false;nota(false);ver()}else if(d.sig){Q.i++;Q.a=null;ver()}};
+$("ses").onsubmit=e=>{e.preventDefault();const v=$("rs").value.trim(),k=s=>s.toLowerCase().replace(/’/g,"'").replace(/^(to|the|an?) /,"").trim(),w=Q.l[Q.i];if(!v)return;Q.a=v;Q.r=k(v)==k(w)||k(v)==k(S.w[w].v||w);nota(Q.r);ver()};
+const plano=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function filas(){const q=plano($("q").value.trim()),l=todas().sort((a,b)=>(S.w[b].t||0)-(S.w[a].t||0)).filter(w=>!q||plano(w+" "+S.w[w].es).includes(q));$("bus").hidden=todas().length<8;
+  $("filas").innerHTML=l.map(w=>{const x=S.w[w],c=x.c||0;return`<div class="li"><div><b lang="en">${esc(w)}</b> <span class="mut">${c>=3?"aprendida":c?"en repaso":"nueva"}</span><br>${esc(x.es)}</div><button data-w="${esc(w)}" aria-label="Editar ${esc(w)}">Editar</button>${x.fr?`<p class="mut e" lang="en">${marca(x.fr,x.v)}</p>`:""}</div>`}).join("")||(q?'<p class="mut">No hay ninguna que coincida.</p>':"")}
+$("q").oninput=filas;$("filas").onclick=e=>{const w=e.target.dataset.w;if(w)P.abrir(w)};
+$("add").onsubmit=e=>{e.preventDefault();const w=$("nw").value.trim().replace(/[<>]/g,"");if(w){$("nw").value="";P.abrir(w)}};
+addEventListener("mis-palabras",()=>{if(!Q)inicio();else S=P.leer()});addEventListener("pageshow",()=>{if(!Q)inicio()});inicio();
+}
+</script></body></html>
